@@ -167,7 +167,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
-  <title>Viscoelastic Worthington Jets & Droplets Produced by Bursting Bubbles | Viscoelastic Worthington Jets & Droplets Produced by Bursting Bubbles</title>
+  <title>Viscoelastic Worthington Jets &amp; Droplets Produced by Bursting Bubbles | Viscoelastic Worthington Jets &amp; Droplets Produced by Bursting Bubbles</title>
   
   <!-- Critical CSS for fastest paint -->
   <style>
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles";</script>
@@ -416,160 +417,116 @@
                                 
                                 
                 
-                <h1
-                id="viscoelastic-worthington-jets-droplets-produced-by-bursting-bubbles">Viscoelastic
-                Worthington Jets &amp; Droplets Produced by Bursting
-                Bubbles</h1>
-                <p><a
-                href="https://comphy-lab.github.io/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles/"><img
-                src="https://img.shields.io/website?url=https%3A%2F%2Fcomphy-lab.github.io%2FViscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles%2F&amp;style=flat-square&amp;logo=github&amp;label=Website"
-                alt="Website Status" /></a> <a
-                href="https://doi.org/10.5281/zenodo.14349207"><img
-                src="https://zenodo.org/badge/893135483.svg"
-                alt="DOI" /></a> <a
-                href="https://blogs.comphy-lab.org/0_ToDo-Blog-public"><img
-                src="https://img.shields.io/badge/Blog-Coming%20Soon-yellow?style=flat-square&amp;logo=obsidian&amp;logoColor=white"
-                alt="Blog" /></a> <a
-                href="https://github.com/comphy-lab/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles"><img
-                src="https://img.shields.io/badge/GitHub-Repository-blue?style=flat-square&amp;logo=github"
-                alt="GitHub" /></a></p>
-                <p>This repository contains the simulation code and
-                analysis for studying the dynamics of viscoelastic
-                Worthington jets and droplets produced by bursting
-                bubbles. The code uses the ElastoFlow framework to
-                simulate bubble cavity collapse in viscoelastic media,
-                examining how elastic modulus and relaxation time affect
-                jet and droplet formation.</p>
-                <p>The article can be found at:</p>
-                <p><a href="https://doi.org/10.1017/jfm.2025.237"><img
-                src="https://img.shields.io/static/v1.svg?style=flat-square&amp;label=JFM&amp;message=OA&amp;color=orange"
-                alt="JFM" /></a> <a
-                href="https://arxiv.org/abs/2408.05089"><img
-                src="https://img.shields.io/static/v1.svg?style=flat-square&amp;label=arXiv&amp;message=2408.05089&amp;color=green"
-                alt="arXiv" /></a></p>
-                <h2 id="overview">Overview</h2>
-                <p>The project investigates how viscoelasticity
-                influences bubble bursting dynamics by exploring the
-                three-dimensional phase space of solvent Ohnesorge
-                number, elastocapillary number, and Deborah number using
-                volume of fluid-based finite volume simulations. The
-                results demonstrate that polymer addition significantly
-                influences the overall dynamics through the interplay of
-                viscous and elastic effects.</p>
-                <h2 id="repository-structure">Repository Structure</h2>
-                <div class="repository-structure">
-                <ul>
-                <li><strong>basilisk/src/</strong> - # Core Basilisk CFD
-                library (reference only, do not modify)</li>
-                <li><strong><a href="src-local">src-local/</a></strong>
-                - # Custom viscoelastic solvers and tensor utilities
-                <ul>
-                <li><strong><a
-                href="src-local/log-conform-viscoelastic-scalar-3D.h.html">log-conform-viscoelastic-scalar-3D.h</a></strong>
-                - # 3D log-conformation (scalar)</li>
-                <li><strong><a
-                href="src-local/log-conform-viscoelastic-scalar-2D.h.html">log-conform-viscoelastic-scalar-2D.h</a></strong>
-                - # 2D/axi log-conformation (scalar)</li>
-                <li><strong><a
-                href="src-local/log-conform-viscoelastic.h.html">log-conform-viscoelastic.h</a></strong>
-                - # 2D/axi log-conformation (tensor)</li>
-                <li><strong><a
-                href="src-local/two-phaseVE.h.html">two-phaseVE.h</a></strong>
-                - # Two-phase viscoelastic extension</li>
-                <li><strong><a
-                href="src-local/eigen_decomposition.h.html">eigen_decomposition.h</a></strong>
-                - # 3x3 symmetric eigenvalue solver</li>
-                </ul></li>
-                <li><strong><a
-                href="simulationCases">simulationCases/</a></strong> - #
-                Example/test cases and post-processing scripts
-                <ul>
-                <li><strong><a
-                href="simulationCases/burstingBubbleVE.c.html">burstingBubbleVE.c</a></strong>
-                - # Bursting bubble simulation</li>
-                </ul></li>
-                <li><strong><a
-                href="postProcess">postProcess/</a></strong> - #
-                Project-specific post-processing tools and utilities
-                <ul>
-                <li><strong><a
-                href="postProcess/getData-elastic-scalar2D.c.html">getData-elastic-scalar2D.c</a></strong>
-                - # Data extraction utility</li>
-                <li><strong><a
-                href="postProcess/getFacet2D.c.html">getFacet2D.c</a></strong>
-                - # Facet extraction utility</li>
-                <li><strong><a
-                href="postProcess/VideoAxi.py.html">VideoAxi.py</a></strong>
-                - # Python visualization script</li>
-                </ul></li>
-                </ul>
-                </div>
-                <h2 id="installation-and-setup">Installation and
-                Setup</h2>
-                <p>To ensure you have the necessary tools and a fresh
-                Basilisk installation, use the provided script:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="ex">./reset_install_requirements.sh</span></span></code></pre></div></div>
-                <h3 id="function">Function</h3>
-                <p>This script checks for Basilisk installation and
-                compiles it if not present.</p>
-                <h3 id="os-compatibility">OS Compatibility</h3>
-                <p>Designed for macOS. If you encounter issues on Linux,
-                consider opening a GitHub issue.</p>
-                <h3 id="dependencies">Dependencies</h3>
-                <ul>
-                <li>Basilisk C is fetched and built automatically.</li>
-                <li>Xcode Command Line Tools (macOS) or equivalent
-                compiler toolchain (Linux) are required.</li>
-                </ul>
-                <h3 id="environment-setup">Environment Setup</h3>
-                <p>After running the script, a
-                <code>.project_config</code> file is created, setting
-                <code>BASILISK</code> and <code>PATH</code>
-                automatically.</p>
-                <p>If you have previously installed Basilisk or changed
-                dependencies, re-run the script with
-                <code>--hard</code>:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><span class="ex">./reset_install_requirements.sh</span> <span class="at">--hard</span></span></code></pre></div></div>
-                <h2 id="running-the-code">Running the Code</h2>
-                <h3 id="recommended-method-using-makefile">Recommended
-                Method: Using Makefile</h3>
-                <p>The easiest way to compile and run the code is using
-                the Makefile approach:</p>
-                <ol type="1">
-                <li>Navigate to the <code>testCases</code>
-                directory:</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><span class="bu">cd</span> testCases</span></code></pre></div></div>
-                <ol start="2" type="1">
-                <li>Compile and run using make:</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><span class="va">CFLAGS</span><span class="op">=</span>-DDISPLAY=-1 <span class="fu">make</span> burstingBubbleVE.tst</span></code></pre></div></div>
-                <h3
-                id="alternative-method-direct-compilation">Alternative
-                Method: Direct Compilation</h3>
-                <p>You can compile the code directly using
-                <code>qcc</code> in two ways:</p>
-                <ol type="1">
-                <li>Using include paths (recommended):</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><span class="ex">qcc</span> <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-disable-dimensions</span> <span class="at">-I</span><span class="va">$(</span><span class="ex">PWD</span><span class="va">)</span>/src-local <span class="at">-I</span><span class="va">$(</span><span class="ex">PWD</span><span class="va">)</span>/../src-local burstingBubbleVE.c <span class="at">-o</span> burstingBubbleVE <span class="at">-lm</span></span></code></pre></div></div>
-                <ol start="2" type="1">
-                <li>Without include paths:</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><span class="ex">qcc</span> <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-disable-dimensions</span> burstingBubbleVE.c <span class="at">-o</span> burstingBubbleVE <span class="at">-lm</span></span></code></pre></div></div>
-                <p><strong>Note</strong>: If using method 2, you must
-                first manually copy the <code>src-local</code> folder to
-                your running directory.</p>
-                <h3 id="local-execution">Local Execution</h3>
-                <p>MacOS:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><span class="co"># First source the configuration</span></span>
+                <h1 id="viscoelastic-worthington-jets-droplets-produced-by-bursting-bubbles">Viscoelastic
+Worthington Jets &amp; Droplets Produced by Bursting Bubbles</h1>
+<p><a href="https://comphy-lab.github.io/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles/" rel="noopener noreferrer"><img src="https://img.shields.io/website?url=https%3A%2F%2Fcomphy-lab.github.io%2FViscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles%2F&amp;style=flat-square&amp;logo=github&amp;label=Website" alt="Website Status"></a> <a href="https://doi.org/10.5281/zenodo.14349207" rel="noopener noreferrer"><img src="https://zenodo.org/badge/893135483.svg" alt="DOI"></a> <a href="https://blogs.comphy-lab.org/0_ToDo-Blog-public" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Blog-Coming%20Soon-yellow?style=flat-square&amp;logo=obsidian&amp;logoColor=white" alt="Blog"></a> <a href="https://github.com/comphy-lab/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles" rel="noopener noreferrer"><img src="https://img.shields.io/badge/GitHub-Repository-blue?style=flat-square&amp;logo=github" alt="GitHub"></a></p>
+<p>This repository contains the simulation code and analysis for
+studying the dynamics of viscoelastic Worthington jets and droplets
+produced by bursting bubbles. The code uses the ElastoFlow framework to
+simulate bubble cavity collapse in viscoelastic media, examining how
+elastic modulus and relaxation time affect jet and droplet
+formation.</p>
+<p>The article can be found at:</p>
+<p><a href="https://doi.org/10.1017/jfm.2025.237" rel="noopener noreferrer"><img src="https://img.shields.io/static/v1.svg?style=flat-square&amp;label=JFM&amp;message=OA&amp;color=orange" alt="JFM"></a> <a href="https://arxiv.org/abs/2408.05089" rel="noopener noreferrer"><img src="https://img.shields.io/static/v1.svg?style=flat-square&amp;label=arXiv&amp;message=2408.05089&amp;color=green" alt="arXiv"></a></p>
+<h2 id="overview">Overview</h2>
+<p>The project investigates how viscoelasticity influences bubble
+bursting dynamics by exploring the three-dimensional phase space of
+solvent Ohnesorge number, elastocapillary number, and Deborah number
+using volume of fluid-based finite volume simulations. The results
+demonstrate that polymer addition significantly influences the overall
+dynamics through the interplay of viscous and elastic effects.</p>
+<h2 id="repository-structure">Repository Structure</h2>
+<div class="repository-structure">
+<ul>
+<li><strong>basilisk/src/</strong> - # Core Basilisk CFD library
+(reference only, do not modify)</li>
+<li><strong><a href="src-local" rel="noopener noreferrer">src-local/</a></strong> - # Custom
+viscoelastic solvers and tensor utilities
+<ul>
+<li><strong><a href="src-local/log-conform-viscoelastic-scalar-3D.h.html" rel="noopener noreferrer">log-conform-viscoelastic-scalar-3D.h</a></strong>
+- # 3D log-conformation (scalar)</li>
+<li><strong><a href="src-local/log-conform-viscoelastic-scalar-2D.h.html" rel="noopener noreferrer">log-conform-viscoelastic-scalar-2D.h</a></strong>
+- # 2D/axi log-conformation (scalar)</li>
+<li><strong><a href="src-local/log-conform-viscoelastic.h.html" rel="noopener noreferrer">log-conform-viscoelastic.h</a></strong>
+- # 2D/axi log-conformation (tensor)</li>
+<li><strong><a href="src-local/two-phaseVE.h.html" rel="noopener noreferrer">two-phaseVE.h</a></strong> - #
+Two-phase viscoelastic extension</li>
+<li><strong><a href="src-local/eigen_decomposition.h.html" rel="noopener noreferrer">eigen_decomposition.h</a></strong>
+- # 3x3 symmetric eigenvalue solver</li>
+</ul></li>
+<li><strong><a href="simulationCases" rel="noopener noreferrer">simulationCases/</a></strong> - #
+Example/test cases and post-processing scripts
+<ul>
+<li><strong><a href="simulationCases/burstingBubbleVE.c.html" rel="noopener noreferrer">burstingBubbleVE.c</a></strong>
+- # Bursting bubble simulation</li>
+</ul></li>
+<li><strong><a href="postProcess" rel="noopener noreferrer">postProcess/</a></strong> - #
+Project-specific post-processing tools and utilities
+<ul>
+<li><strong><a href="postProcess/getData-elastic-scalar2D.c.html" rel="noopener noreferrer">getData-elastic-scalar2D.c</a></strong>
+- # Data extraction utility</li>
+<li><strong><a href="postProcess/getFacet2D.c.html" rel="noopener noreferrer">getFacet2D.c</a></strong> - # Facet
+extraction utility</li>
+<li><strong><a href="postProcess/VideoAxi.py.html" rel="noopener noreferrer">VideoAxi.py</a></strong> - # Python
+visualization script</li>
+</ul></li>
+</ul>
+</div>
+<h2 id="installation-and-setup">Installation and Setup</h2>
+<p>To build the Basilisk source committed in <code>basilisk/</code>, use
+the provided script:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="ex">./reset_install_requirements.sh</span></span></code></pre></div></div>
+<h3 id="function">Function</h3>
+<p>This script compiles the committed Basilisk source. It downloads
+nothing.</p>
+<h3 id="os-compatibility">OS Compatibility</h3>
+<p>Designed for macOS. If you encounter issues on Linux, consider
+opening a GitHub issue.</p>
+<h3 id="dependencies">Dependencies</h3>
+<ul>
+<li>Basilisk C is committed in <code>basilisk/</code> and built by the
+script.</li>
+<li>Xcode Command Line Tools (macOS) or equivalent compiler toolchain
+(Linux) are required.</li>
+</ul>
+<h3 id="environment-setup">Environment Setup</h3>
+<p>After running the script, a <code>.project_config</code> file is
+created, setting <code>BASILISK</code> and <code>PATH</code>
+automatically.</p>
+<p>To rebuild Basilisk from scratch, for example after changing
+compilers, re-run the script with <code>--hard</code>. The source itself
+is not replaced:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><span class="ex">./reset_install_requirements.sh</span> <span class="at">--hard</span></span></code></pre></div></div>
+<h2 id="running-the-code">Running the Code</h2>
+<h3 id="recommended-method-using-makefile">Recommended Method: Using
+Makefile</h3>
+<p>The easiest way to compile and run the code is using the Makefile
+approach:</p>
+<ol type="1">
+<li>Navigate to the <code>testCases</code> directory:</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><span class="bu">cd</span> testCases</span></code></pre></div></div>
+<ol start="2" type="1">
+<li>Compile and run using make:</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><span class="va">CFLAGS</span><span class="op">=</span>-DDISPLAY=-1 <span class="fu">make</span> burstingBubbleVE.tst</span></code></pre></div></div>
+<h3 id="alternative-method-direct-compilation">Alternative Method:
+Direct Compilation</h3>
+<p>You can compile the code directly using <code>qcc</code> in two
+ways:</p>
+<ol type="1">
+<li>Using include paths (recommended):</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><span class="ex">qcc</span> <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-disable-dimensions</span> <span class="at">-I</span><span class="va">$(</span><span class="ex">PWD</span><span class="va">)</span>/src-local <span class="at">-I</span><span class="va">$(</span><span class="ex">PWD</span><span class="va">)</span>/../src-local burstingBubbleVE.c <span class="at">-o</span> burstingBubbleVE <span class="at">-lm</span></span></code></pre></div></div>
+<ol start="2" type="1">
+<li>Without include paths:</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><span class="ex">qcc</span> <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-disable-dimensions</span> burstingBubbleVE.c <span class="at">-o</span> burstingBubbleVE <span class="at">-lm</span></span></code></pre></div></div>
+<p><strong>Note</strong>: If using method 2, you must first manually
+copy the <code>src-local</code> folder to your running directory.</p>
+<h3 id="local-execution">Local Execution</h3>
+<p>MacOS:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><span class="co"># First source the configuration</span></span>
 <span id="cb7-2"><span class="bu">source</span> .project_config</span>
 <span id="cb7-3"></span>
 <span id="cb7-4"><span class="co"># Compile using include paths (recommended)</span></span>
@@ -580,9 +537,8 @@
 <span id="cb7-9"></span>
 <span id="cb7-10"><span class="co"># Run the executable, only supports serial execution</span></span>
 <span id="cb7-11"><span class="ex">./burstingBubbleVE</span></span></code></pre></div></div>
-                <p>Linux:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><span class="co"># First source the configuration</span></span>
+<p>Linux:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><span class="co"># First source the configuration</span></span>
 <span id="cb8-2"><span class="bu">source</span> .project_config</span>
 <span id="cb8-3"></span>
 <span id="cb8-4"><span class="co"># Compile using include paths (recommended)</span></span>
@@ -596,28 +552,24 @@
 <span id="cb8-12"></span>
 <span id="cb8-13"><span class="co"># Run the executable</span></span>
 <span id="cb8-14"><span class="ex">./burstingBubbleVE</span></span></code></pre></div></div>
-                <h3 id="hpc-cluster-execution-e.g.-snellius">HPC Cluster
-                Execution (e.g., Snellius)</h3>
-                <p>For cluster environments, it is strongly recommended
-                to manually copy the <code>src-local</code> folder to
-                your working directory to ensure reliable compilation
-                across different cluster configurations:</p>
-                <ol type="1">
-                <li>First, copy the required files:</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><span class="fu">cp</span> <span class="at">-r</span> /path/to/original/src-local .</span></code></pre></div></div>
-                <ol start="2" type="1">
-                <li>Compile the code for MPI:</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><span class="va">CC99</span><span class="op">=</span><span class="st">&#39;mpicc -std=c99&#39;</span> <span class="ex">qcc</span> <span class="at">-Wall</span> <span class="at">-O2</span> <span class="at">-D_MPI</span><span class="op">=</span>1 <span class="at">-disable-dimensions</span> burstingBubbleVE.c <span class="at">-o</span> burstingBubbleVE <span class="at">-lm</span></span></code></pre></div></div>
-                <ol start="3" type="1">
-                <li>Create a SLURM job script (e.g.,
-                <code>run_simulation.sh</code>):</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><span class="co">#!/bin/bash</span></span>
+<h3 id="hpc-cluster-execution-e.g.-snellius">HPC Cluster Execution
+(e.g., Snellius)</h3>
+<p>For cluster environments, it is strongly recommended to manually copy
+the <code>src-local</code> folder to your working directory to ensure
+reliable compilation across different cluster configurations:</p>
+<ol type="1">
+<li>First, copy the required files:</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><span class="fu">cp</span> <span class="at">-r</span> /path/to/original/src-local .</span></code></pre></div></div>
+<ol start="2" type="1">
+<li>Compile the code for MPI:</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><span class="va">CC99</span><span class="op">=</span><span class="st">'mpicc -std=c99'</span> <span class="ex">qcc</span> <span class="at">-Wall</span> <span class="at">-O2</span> <span class="at">-D_MPI</span><span class="op">=</span>1 <span class="at">-disable-dimensions</span> burstingBubbleVE.c <span class="at">-o</span> burstingBubbleVE <span class="at">-lm</span></span></code></pre></div></div>
+<ol start="3" type="1">
+<li>Create a SLURM job script (e.g.,
+<code>run_simulation.sh</code>):</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><span class="co">#!/bin/bash</span></span>
 <span id="cb11-2"></span>
 <span id="cb11-3"><span class="co">#SBATCH --nodes=1</span></span>
 <span id="cb11-4"><span class="co">#SBATCH --ntasks=32</span></span>
@@ -627,46 +579,36 @@
 <span id="cb11-8"><span class="co">#SBATCH --mail-user=v.sanjay@utwente.nl</span></span>
 <span id="cb11-9"></span>
 <span id="cb11-10"><span class="ex">srun</span> <span class="at">--mpi</span><span class="op">=</span>pmi2 <span class="at">-n</span> 32 <span class="at">--gres</span><span class="op">=</span>cpu:32 <span class="at">--mem-per-cpu</span><span class="op">=</span>1750mb burstingBubbleVE</span></code></pre></div></div>
-                <ol start="4" type="1">
-                <li>Submit the job:</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><span class="ex">sbatch</span> run_simulation.sh</span></code></pre></div></div>
-                <h3 id="additional-running-scripts">Additional Running
-                Scripts</h3>
-                <p>The <code>z_extras/running</code> directory contains
-                supplementary materials and post-processing tools used
-                in the analysis. This includes C-based data extraction
-                utilities, Python visualization scripts, and analysis
-                notebooks. These tools were used to process simulation
-                outputs and generate figures for the study. For detailed
-                documentation of these tools, see the <a
-                href="z_extras/README.md.html">README</a> in the
-                <code>z_extras</code> directory.</p>
-                <h2 id="reset-install-requirements-script">Reset Install
-                Requirements Script</h2>
-                <p>The <code>reset_install_requirements.sh</code> script
-                is designed to reset the installation requirements for
-                the project. This can be useful when you want to ensure
-                that all dependencies are fresh and up-to-date.</p>
-                <h3 id="purpose">Purpose</h3>
-                <p>The script re-installs all required packages as
-                specified in the requirements file, ensuring that the
-                project’s dependencies are up-to-date and
-                consistent.</p>
-                <h3 id="usage">Usage</h3>
-                <p>To run the script, use the following command in your
-                terminal:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><span class="fu">bash</span> reset_install_requirements.sh</span></code></pre></div></div>
-                <p>Make sure to have the necessary permissions to
-                execute the script.</p>
-                <h2 id="citation">Citation</h2>
-                <p>If you use this code in your research, please
-                cite:</p>
-                <h3 id="paper">Paper</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb14-1"><span class="va">@article</span>{<span class="ot">Dixit_Oratis_Zinelis_Lohse_Sanjay_2025</span>, </span>
+<ol start="4" type="1">
+<li>Submit the job:</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><span class="ex">sbatch</span> run_simulation.sh</span></code></pre></div></div>
+<h3 id="additional-running-scripts">Additional Running Scripts</h3>
+<p>The <code>z_extras/running</code> directory contains supplementary
+materials and post-processing tools used in the analysis. This includes
+C-based data extraction utilities, Python visualization scripts, and
+analysis notebooks. These tools were used to process simulation outputs
+and generate figures for the study. For detailed documentation of these
+tools, see the <a href="z_extras/README.md.html" rel="noopener noreferrer">README</a> in the
+<code>z_extras</code> directory.</p>
+<h2 id="reset-install-requirements-script">Reset Install Requirements
+Script</h2>
+<p>The <code>reset_install_requirements.sh</code> script builds the
+Basilisk source committed in <code>basilisk/</code> and writes
+<code>.project_config</code>.</p>
+<h3 id="purpose">Purpose</h3>
+<p>The script compiles the committed Basilisk tree for the current
+platform and checks that <code>qcc</code> runs. It downloads nothing, so
+local fixes in the committed tree are kept.</p>
+<h3 id="usage">Usage</h3>
+<p>To run the script, use the following command in your terminal:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><span class="fu">bash</span> reset_install_requirements.sh</span></code></pre></div></div>
+<p>Make sure to have the necessary permissions to execute the
+script.</p>
+<h2 id="citation">Citation</h2>
+<p>If you use this code in your research, please cite:</p>
+<h3 id="paper">Paper</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb14-1"><span class="va">@article</span>{<span class="ot">Dixit_Oratis_Zinelis_Lohse_Sanjay_2025</span>, </span>
 <span id="cb14-2">  <span class="dt">title</span>={Viscoelastic Worthington jets and droplets produced by bursting bubbles}, </span>
 <span id="cb14-3">  <span class="dt">volume</span>={1010}, </span>
 <span id="cb14-4">  <span class="dt">journal</span>={J. Fluid Mech.}, </span>
@@ -674,9 +616,8 @@
 <span id="cb14-6">  <span class="dt">year</span>={2025}, </span>
 <span id="cb14-7">  <span class="dt">pages</span>={A2},</span>
 <span id="cb14-8">  <span class="dt">DOI</span>={10.1017/jfm.2025.237}}</span></code></pre></div></div>
-                <h3 id="software">Software</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb15-1"><span class="co">@software{vatsal_sanjay_2024_14210635,</span></span>
+<h3 id="software">Software</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb15-1"><span class="co">@software{vatsal_sanjay_2024_14210635,</span></span>
 <span id="cb15-2"><span class="co">  author       = {Vatsal Sanjay},</span></span>
 <span id="cb15-3"><span class="co">  title        = {{comphy-lab/Viscoelastic3D: 🌊 v2.5: ElastoFlow - </span></span>
 <span id="cb15-4"><span class="co">                   Complete 2D/3D Viscoelastic Framework}},</span></span>
@@ -687,123 +628,82 @@
 <span id="cb15-9"><span class="co">  doi          = {10.5281/zenodo.14210635},</span></span>
 <span id="cb15-10"><span class="co">  url          = {https://doi.org/10.5281/zenodo.14210635}</span></span>
 <span id="cb15-11"><span class="co">}</span></span></code></pre></div></div>
-                <h2 id="features">Features</h2>
-                <ul>
-                <li>Simulation of bubble cavity collapse in viscoelastic
-                media</li>
-                <li>Analysis of Worthington jet formation and droplet
-                ejection</li>
-                <li>Investigation of polymer effects through:
-                <ul>
-                <li>Elastic modulus (elastocapillary number)</li>
-                <li>Relaxation time (Deborah number)</li>
-                <li>Viscous effects (Ohnesorge number)</li>
-                </ul></li>
-                </ul>
-                <h2 id="dependencies-1">Dependencies</h2>
-                <p>The code utilizes: - Basilisk C (<a
-                href="http://basilisk.fr">basilliskpopinet</a>) - Volume
-                of Fluid (VoF) method for interface tracking - Adaptive
-                Mesh Refinement (AMR) with quadtree grids</p>
-                <h2 id="key-results">Key Results</h2>
-                <p>The simulations reveal: 1. Three distinct flow
-                regimes: - Jets forming droplets - Jets without droplet
-                formation - Absence of jet formation 2. Impact of
-                viscoelasticity on: - Capillary wave propagation - Jet
-                elongation and retraction - Droplet formation and
-                size</p>
-                <h2 id="additional-resources">Additional Resources</h2>
-                <p>The <code>z_extras</code> directory contains
-                supplementary materials and post-processing tools used
-                in the analysis. This includes C-based data extraction
-                utilities, Python visualization scripts, and analysis
-                notebooks. These tools were used to process simulation
-                outputs and generate figures for the study. For detailed
-                documentation of these tools, see the <a
-                href="z_extras/README.md.html">README</a> in the
-                <code>z_extras</code> directory.</p>
-                <h2 id="authors">Authors</h2>
-                <ul>
-                <li>Ayush K. Dixit (University of Twente), <a
-                href="mailto:a.k.dixit@utwente.nl">a.k.dixit@utwente.nl</a></li>
-                <li>Alexandros Oratis (University of Twente, now TU
-                Delft), <a
-                href="mailto:a.t.oratis@tudelft.nl">a.t.oratis@tudelft.nl</a></li>
-                <li>Konstantinos Zinelis (Imperial College London, now
-                MIT), <a
-                href="mailto:zinelis@mit.edu">zinelis@mit.edu</a></li>
-                <li>Detlef Lohse (University of Twente &amp; Max Planck
-                Institute), <a
-                href="mailto:d.lohse@utwente.nl">d.lohse@utwente.nl</a></li>
-                <li>Vatsal Sanjay (University of Twente), <a
-                href="mailto:vatsalsanjay@gmail.com">vatsalsanjay@gmail.com</a></li>
-                </ul>
-                <h2 id="license">License</h2>
-                <p>This project is licensed under standard academic
-                terms. Please cite the paper and software if you use
-                this code in your research.</p>
-                <h2 id="generated-documentation">Generated
-                Documentation</h2>
-                <h3 id="root-directory">Root Directory</h3>
-                <ul>
-                <li><a
-                href="reset_install_requirements-no-darcs-no-git.sh.html">reset_install_requirements-no-darcs-no-git.sh</a></li>
-                <li><a
-                href="reset_install_requirements-no-darcs.sh.html">reset_install_requirements-no-darcs.sh</a></li>
-                <li><a
-                href="reset_install_requirements.sh.html">reset_install_requirements.sh</a></li>
-                <li><a
-                href="runCodesInParallel.sh.html">runCodesInParallel.sh</a></li>
-                <li><a
-                href="runParameterSweep.sh.html">runParameterSweep.sh</a></li>
-                <li><a
-                href="runPostProcess-Ncases.sh.html">runPostProcess-Ncases.sh</a></li>
-                <li><a
-                href="runSimulation.sh.html">runSimulation.sh</a></li>
-                </ul>
-                <h3 id="postprocess">postProcess</h3>
-                <ul>
-                <li><a
-                href="postProcess/Video.py.html">postProcess/Video.py</a></li>
-                <li><a
-                href="postProcess/getData.c.html">postProcess/getData.c</a></li>
-                <li><a
-                href="postProcess/getFacet.c.html">postProcess/getFacet.c</a></li>
-                </ul>
-                <h3 id="simulationcases">simulationCases</h3>
-                <ul>
-                <li><a
-                href="simulationCases/1000/burstingBubbleVE.c.html">simulationCases/1000/burstingBubbleVE.c</a></li>
-                <li><a
-                href="simulationCases/Makefile.html">simulationCases/Makefile</a></li>
-                <li><a
-                href="simulationCases/burstingBubbleVE.c.html">simulationCases/burstingBubbleVE.c</a></li>
-                <li><a
-                href="simulationCases/runCodesInParallel.sh.html">simulationCases/runCodesInParallel.sh</a></li>
-                </ul>
-                <h3 id="src-local">src-local</h3>
-                <ul>
-                <li><a
-                href="src-local/eigen_decomposition.h.html">src-local/eigen_decomposition.h</a></li>
-                <li><a
-                href="src-local/log-conform-elastoviscoplastic-scalar-2D.h.html">src-local/log-conform-elastoviscoplastic-scalar-2D.h</a></li>
-                <li><a
-                href="src-local/log-conform-elastoviscoplastic-scalar-3D.h.html">src-local/log-conform-elastoviscoplastic-scalar-3D.h</a></li>
-                <li><a
-                href="src-local/log-conform-elastoviscoplastic.h.html">src-local/log-conform-elastoviscoplastic.h</a></li>
-                <li><a
-                href="src-local/log-conform-viscoelastic-scalar-2D.h.html">src-local/log-conform-viscoelastic-scalar-2D.h</a></li>
-                <li><a
-                href="src-local/log-conform-viscoelastic-scalar-3D.h.html">src-local/log-conform-viscoelastic-scalar-3D.h</a></li>
-                <li><a
-                href="src-local/log-conform-viscoelastic.h.html">src-local/log-conform-viscoelastic.h</a></li>
-                <li><a
-                href="src-local/parse_params.sh.html">src-local/parse_params.sh</a></li>
-                <li><a
-                href="src-local/two-phaseEVP.h.html">src-local/two-phaseEVP.h</a></li>
-                <li><a
-                href="src-local/two-phaseVE.h.html">src-local/two-phaseVE.h</a></li>
-                </ul>
+<h2 id="features">Features</h2>
+<ul>
+<li>Simulation of bubble cavity collapse in viscoelastic media</li>
+<li>Analysis of Worthington jet formation and droplet ejection</li>
+<li>Investigation of polymer effects through:
+<ul>
+<li>Elastic modulus (elastocapillary number)</li>
+<li>Relaxation time (Deborah number)</li>
+<li>Viscous effects (Ohnesorge number)</li>
+</ul></li>
+</ul>
+<h2 id="dependencies-1">Dependencies</h2>
+<p>The code utilizes: - Basilisk C (<a href="http://basilisk.fr" rel="noopener noreferrer">basilliskpopinet</a>) - Volume of Fluid (VoF)
+method for interface tracking - Adaptive Mesh Refinement (AMR) with
+quadtree grids</p>
+<h2 id="key-results">Key Results</h2>
+<p>The simulations reveal: 1. Three distinct flow regimes: - Jets
+forming droplets - Jets without droplet formation - Absence of jet
+formation 2. Impact of viscoelasticity on: - Capillary wave propagation
+- Jet elongation and retraction - Droplet formation and size</p>
+<h2 id="additional-resources">Additional Resources</h2>
+<p>The <code>z_extras</code> directory contains supplementary materials
+and post-processing tools used in the analysis. This includes C-based
+data extraction utilities, Python visualization scripts, and analysis
+notebooks. These tools were used to process simulation outputs and
+generate figures for the study. For detailed documentation of these
+tools, see the <a href="z_extras/README.md.html" rel="noopener noreferrer">README</a> in the
+<code>z_extras</code> directory.</p>
+<h2 id="authors">Authors</h2>
+<ul>
+<li>Ayush K. Dixit (University of Twente), <a href="mailto:a.k.dixit@utwente.nl" rel="noopener noreferrer">a.k.dixit@utwente.nl</a></li>
+<li>Alexandros Oratis (University of Twente, now TU Delft), <a href="mailto:a.t.oratis@tudelft.nl" rel="noopener noreferrer">a.t.oratis@tudelft.nl</a></li>
+<li>Konstantinos Zinelis (Imperial College London, now MIT), <a href="mailto:zinelis@mit.edu" rel="noopener noreferrer">zinelis@mit.edu</a></li>
+<li>Detlef Lohse (University of Twente &amp; Max Planck Institute), <a href="mailto:d.lohse@utwente.nl" rel="noopener noreferrer">d.lohse@utwente.nl</a></li>
+<li>Vatsal Sanjay (University of Twente), <a href="mailto:vatsalsanjay@gmail.com" rel="noopener noreferrer">vatsalsanjay@gmail.com</a></li>
+</ul>
+<h2 id="license">License</h2>
+<p>This project is licensed under standard academic terms. Please cite
+the paper and software if you use this code in your research.</p>
+<h2 id="generated-documentation">Generated Documentation</h2>
+<h3 id="root-directory">Root Directory</h3>
+<ul>
+<li><a href="reset_install_requirements-no-darcs-no-git.sh.html" rel="noopener noreferrer">reset_install_requirements-no-darcs-no-git.sh</a></li>
+<li><a href="reset_install_requirements-no-darcs.sh.html" rel="noopener noreferrer">reset_install_requirements-no-darcs.sh</a></li>
+<li><a href="reset_install_requirements.sh.html" rel="noopener noreferrer">reset_install_requirements.sh</a></li>
+<li><a href="runCodesInParallel.sh.html" rel="noopener noreferrer">runCodesInParallel.sh</a></li>
+<li><a href="runParameterSweep.sh.html" rel="noopener noreferrer">runParameterSweep.sh</a></li>
+<li><a href="runPostProcess-Ncases.sh.html" rel="noopener noreferrer">runPostProcess-Ncases.sh</a></li>
+<li><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></li>
+</ul>
+<h3 id="postprocess">postProcess</h3>
+<ul>
+<li><a href="postProcess/Video.py.html" rel="noopener noreferrer">postProcess/Video.py</a></li>
+<li><a href="postProcess/getData.c.html" rel="noopener noreferrer">postProcess/getData.c</a></li>
+<li><a href="postProcess/getFacet.c.html" rel="noopener noreferrer">postProcess/getFacet.c</a></li>
+</ul>
+<h3 id="simulationcases">simulationCases</h3>
+<ul>
+<li><a href="simulationCases/Makefile.html" rel="noopener noreferrer">simulationCases/Makefile</a></li>
+<li><a href="simulationCases/burstingBubbleVE.c.html" rel="noopener noreferrer">simulationCases/burstingBubbleVE.c</a></li>
+<li><a href="simulationCases/runCodesInParallel.sh.html" rel="noopener noreferrer">simulationCases/runCodesInParallel.sh</a></li>
+</ul>
+<h3 id="src-local">src-local</h3>
+<ul>
+<li><a href="src-local/eigen_decomposition.h.html" rel="noopener noreferrer">src-local/eigen_decomposition.h</a></li>
+<li><a href="src-local/log-conform-elastoviscoplastic-scalar-2D.h.html" rel="noopener noreferrer">src-local/log-conform-elastoviscoplastic-scalar-2D.h</a></li>
+<li><a href="src-local/log-conform-elastoviscoplastic-scalar-3D.h.html" rel="noopener noreferrer">src-local/log-conform-elastoviscoplastic-scalar-3D.h</a></li>
+<li><a href="src-local/log-conform-elastoviscoplastic.h.html" rel="noopener noreferrer">src-local/log-conform-elastoviscoplastic.h</a></li>
+<li><a href="src-local/log-conform-viscoelastic-scalar-2D.h.html" rel="noopener noreferrer">src-local/log-conform-viscoelastic-scalar-2D.h</a></li>
+<li><a href="src-local/log-conform-viscoelastic-scalar-3D.h.html" rel="noopener noreferrer">src-local/log-conform-viscoelastic-scalar-3D.h</a></li>
+<li><a href="src-local/log-conform-viscoelastic.h.html" rel="noopener noreferrer">src-local/log-conform-viscoelastic.h</a></li>
+<li><a href="src-local/parse_params.sh.html" rel="noopener noreferrer">src-local/parse_params.sh</a></li>
+<li><a href="src-local/two-phaseEVP.h.html" rel="noopener noreferrer">src-local/two-phaseEVP.h</a></li>
+<li><a href="src-local/two-phaseVE.h.html" rel="noopener noreferrer">src-local/two-phaseVE.h</a></li>
+</ul>
+
             </div>
         </main>
 

@@ -13,7 +13,7 @@
       // Handle localStorage access errors (private browsing, cookies disabled)
       console.warn('Unable to access localStorage:', storageError);
     }
-
+    
     let prefersDark = false;
     try {
       prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,7 +21,7 @@
       // Handle matchMedia access errors (unsupported browsers)
       console.warn('Unable to check media query:', mediaError);
     }
-
+    
     const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     // Add theme class for CSS targeting
@@ -55,20 +55,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -78,13 +78,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -92,7 +92,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -101,36 +101,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -143,7 +143,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -152,12 +152,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -167,8 +167,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
-  <title>postProcess/getData.c | Viscoelastic Worthington Jets & Droplets Produced by Bursting Bubbles</title>
-
+  <title>postProcess/getData.c | Viscoelastic Worthington Jets &amp; Droplets Produced by Bursting Bubbles</title>
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -178,19 +178,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -198,7 +198,7 @@
   </style>
 
   <!-- Critical Meta Tags -->
-  <meta name="description" content="scalar f[]; 25 vector u[]; 26 27 ~~~ Lightweight utility for extracting Basilisk snapshot data on a structured Cartesian sampling grid. The workflow is inten...">
+  <meta name="description" content="scalar f[]; vector u[]; / Lightweight utility for extracting Basilisk snapshot data on a structured Cartesian sampling grid. The workflow is intentionally li...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="getdata, output.h, struct, utils.h, validates">
@@ -250,7 +250,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -258,21 +258,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -299,11 +299,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -324,7 +324,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles";</script>
@@ -410,374 +411,307 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">postProcess/getData.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles/raw/main/postProcess/getData.c" class="raw-file-button" target="_blank">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
+                
+                <h1 id="getdata.c">getData.c</h1>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="co">/* Title: getting Data from simulation snapshot</span></span>
+<span id="cb1-2"><span class="co"># Author: Vatsal Sanjay</span></span>
+<span id="cb1-3"><span class="co"># vatsal.sanjay@comphy-lab.org</span></span>
+<span id="cb1-4"><span class="co"># CoMPhy Lab</span></span>
+<span id="cb1-5"><span class="co"># Durham University</span></span>
+<span id="cb1-6"><span class="co"># Last updated: Jan</span></span>
+<span id="cb1-7"><span class="co">*/</span></span>
+<span id="cb1-8"></span>
+<span id="cb1-9"><span class="pp">#include </span><a href="https://basilisk.fr/src/utils.h" title="Link to Basilisk source for utils.h" rel="noopener noreferrer"><span class="im">"utils.h"</span></a></span>
+<span id="cb1-10"><span class="pp">#include </span><a href="https://basilisk.fr/src/output.h" title="Link to Basilisk source for output.h" rel="noopener noreferrer"><span class="im">"output.h"</span></a></span>
+<span id="cb1-11"></span>
+<span id="cb1-12"><span class="co">/**</span></span>
+<span id="cb1-13"><span class="co"> * Geometry configuration: Set AXI=1 for axisymmetric, AXI=0 for 2D Cartesian.</span></span>
+<span id="cb1-14"><span class="co"> * - Axisymmetric: x=radial, y=axial (includes azimuthal D22 term)</span></span>
+<span id="cb1-15"><span class="co"> * - 2D Cartesian: x=x-coordinate, y=y-coordinate (no D22 term)</span></span>
+<span id="cb1-16"><span class="co"> *</span></span>
+<span id="cb1-17"><span class="co"> * To change geometry:</span></span>
+<span id="cb1-18"><span class="co"> *   Method 1: Edit line 22 below - change "AXI 1" to "AXI 0" for 2D</span></span>
+<span id="cb1-19"><span class="co"> *   Method 2: Compile with flag: qcc -DAXI=0 ... (for 2D executable)</span></span>
+<span id="cb1-20"><span class="co"> */</span></span>
+<span id="cb1-21"><span class="pp">#ifndef AXI</span></span>
+<span id="cb1-22"><span class="pp">#define AXI </span><span class="dv">1</span><span class="pp">  </span><span class="co">// Default to axisymmetric</span></span>
+<span id="cb1-23"><span class="pp">#endif</span></span>
+<span id="cb1-24"></span>
+<span id="cb1-25">scalar f<span class="op">[];</span></span>
+<span id="cb1-26">vector u<span class="op">[];</span></span>
+<span id="cb1-27"></span>
+<span id="cb1-28"><span class="co">/**</span></span>
+<span id="cb1-29"><span class="co"> * Lightweight utility for extracting Basilisk snapshot data on a structured</span></span>
+<span id="cb1-30"><span class="co"> * Cartesian sampling grid. The workflow is intentionally linear:</span></span>
+<span id="cb1-31"><span class="co"> *   1. Parse CLI bounds/grid spacing into `extraction_config`.</span></span>
+<span id="cb1-32"><span class="co"> *   2. Restore the snapshot (`restore(file=...)`).</span></span>
+<span id="cb1-33"><span class="co"> *   3. Register each derived scalar in `field_list`.</span></span>
+<span id="cb1-34"><span class="co"> *   4. Compute fields and interpolate them onto a regular grid.</span></span>
+<span id="cb1-35"><span class="co"> *   5. Stream x, y, </span><span class="kw">&lt;fields...&gt;</span><span class="co"> rows to stderr (used as output pipe).</span></span>
+<span id="cb1-36"><span class="co"> *</span></span>
+<span id="cb1-37"><span class="co"> * To add a new derived quantity (e.g., Aij):</span></span>
+<span id="cb1-38"><span class="co"> *   1. Declare scalar: `scalar Aij[];` (line ~38)</span></span>
+<span id="cb1-39"><span class="co"> *   2. Register in `register_fields()`: `field_list = list_add(field_list, Aij);`</span></span>
+<span id="cb1-40"><span class="co"> *   3. Compute in `compute_fields()`: `compute_Aij_field(Aij);`</span></span>
+<span id="cb1-41"><span class="co"> *   4. Write compute function: `static void compute_Aij_field(scalar target) { ... }`</span></span>
+<span id="cb1-42"><span class="co"> */</span></span>
+<span id="cb1-43"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb1-44">  <span class="dt">char</span> filename<span class="op">[</span><span class="dv">4096</span><span class="op">];</span></span>
+<span id="cb1-45">  <span class="dt">double</span> xmin<span class="op">,</span> ymin<span class="op">,</span> xmax<span class="op">,</span> ymax<span class="op">;</span></span>
+<span id="cb1-46">  <span class="dt">double</span> Deltax<span class="op">,</span> Deltay<span class="op">;</span></span>
+<span id="cb1-47">  <span class="dt">int</span> nx<span class="op">,</span> ny<span class="op">;</span></span>
+<span id="cb1-48"><span class="op">}</span> extraction_config<span class="op">;</span></span>
+<span id="cb1-49"></span>
+<span id="cb1-50">scalar D2c<span class="op">[],</span> vel<span class="op">[];</span></span>
+<span id="cb1-51">scalar <span class="op">*</span> field_list <span class="op">=</span> NULL<span class="op">;</span></span>
+<span id="cb1-52"></span>
+<span id="cb1-53"><span class="dt">static</span> <span class="dt">int</span> parse_arguments<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[],</span></span>
+<span id="cb1-54">                           extraction_config <span class="op">*</span>cfg<span class="op">);</span></span>
+<span id="cb1-55"><span class="dt">static</span> <span class="dt">int</span> configure_grid<span class="op">(</span>extraction_config <span class="op">*</span>cfg<span class="op">);</span></span>
+<span id="cb1-56"><span class="dt">static</span> <span class="dt">void</span> register_fields<span class="op">(</span><span class="dt">void</span><span class="op">);</span></span>
+<span id="cb1-57"><span class="dt">static</span> <span class="dt">void</span> compute_fields<span class="op">(</span><span class="dt">void</span><span class="op">);</span></span>
+<span id="cb1-58"><span class="dt">static</span> <span class="dt">double</span> <span class="op">**</span> allocate_field_buffer<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span></span>
+<span id="cb1-59">                                       <span class="dt">int</span> field_count<span class="op">);</span></span>
+<span id="cb1-60"><span class="dt">static</span> <span class="dt">void</span> sample_fields<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">,</span></span>
+<span id="cb1-61">                          <span class="dt">int</span> field_count<span class="op">);</span></span>
+<span id="cb1-62"><span class="dt">static</span> <span class="dt">void</span> write_fields<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">,</span></span>
+<span id="cb1-63">                         <span class="dt">int</span> field_count<span class="op">,</span> <span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">);</span></span>
+<span id="cb1-64"><span class="dt">static</span> <span class="dt">void</span> cleanup_output<span class="op">(</span><span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">);</span></span>
+<span id="cb1-65"><span class="dt">static</span> <span class="dt">void</span> compute_D2c_field<span class="op">(</span>scalar target<span class="op">);</span></span>
+<span id="cb1-66"><span class="dt">static</span> <span class="dt">void</span> compute_velocity_field<span class="op">(</span>scalar target<span class="op">);</span></span>
+<span id="cb1-67"></span>
+<span id="cb1-68"><span class="co">/**</span></span>
+<span id="cb1-69"><span class="co">   * </span><span class="an">@brief</span><span class="co"> Entry point for simulation snapshot extraction and processing.</span></span>
+<span id="cb1-70"><span class="co">   *</span></span>
+<span id="cb1-71"><span class="co">   * This function validates command-line arguments and orchestrates the simulation</span></span>
+<span id="cb1-72"><span class="co">   * data restoration, derivative and velocity computations, and interpolation onto</span></span>
+<span id="cb1-73"><span class="co">   * a grid. It expects the program name followed by exactly six parameters:</span></span>
+<span id="cb1-74"><span class="co">   * a filename, the lower bounds (xmin and ymin), the upper bounds (xmax and ymax), and</span></span>
+<span id="cb1-75"><span class="co">   * the number of divisions along the y-axis (ny). If the argument count is incorrect,</span></span>
+<span id="cb1-76"><span class="co">   * an error message and usage instructions are printed to stderr and the program exits</span></span>
+<span id="cb1-77"><span class="co">   * with a status of 1.</span></span>
+<span id="cb1-78"><span class="co">   *</span></span>
+<span id="cb1-79"><span class="co">   * </span><span class="an">@param</span><span class="co"> </span><span class="cv">a</span><span class="co"> The total number of command-line arguments.</span></span>
+<span id="cb1-80"><span class="co">   * </span><span class="an">@param</span><span class="co"> </span><span class="cv">arguments</span><span class="co"> Array of command-line argument strings, where arguments[0] is the</span></span>
+<span id="cb1-81"><span class="co">   * program name and the remaining elements provide the required simulation parameters.</span></span>
+<span id="cb1-82"><span class="co">   *</span></span>
+<span id="cb1-83"><span class="co">   * </span><span class="an">@return</span><span class="co"> int Exit status of the program (1 on error, 0 on success).</span></span>
+<span id="cb1-84"><span class="co">   */</span></span>
+<span id="cb1-85">  <span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>arguments<span class="op">[])</span></span>
+<span id="cb1-86"><span class="op">{</span></span>
+<span id="cb1-87">  extraction_config cfg<span class="op">;</span></span>
+<span id="cb1-88">  <span class="cf">if</span> <span class="op">(!</span>parse_arguments<span class="op">(</span>a<span class="op">,</span> arguments<span class="op">,</span> <span class="op">&amp;</span>cfg<span class="op">))</span></span>
+<span id="cb1-89">    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-90"></span>
+<span id="cb1-91">  <span class="cf">if</span> <span class="op">(!</span>configure_grid<span class="op">(&amp;</span>cfg<span class="op">))</span></span>
+<span id="cb1-92">    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-93"></span>
+<span id="cb1-94">  register_fields<span class="op">();</span></span>
+<span id="cb1-95">  restore <span class="op">(</span>file <span class="op">=</span> cfg<span class="op">.</span>filename<span class="op">);</span></span>
+<span id="cb1-96">  compute_fields<span class="op">();</span></span>
+<span id="cb1-97"></span>
+<span id="cb1-98">  <span class="dt">int</span> registered_fields <span class="op">=</span> list_len<span class="op">(</span>field_list<span class="op">);</span></span>
+<span id="cb1-99">  <span class="dt">double</span> <span class="op">**</span> field <span class="op">=</span></span>
+<span id="cb1-100">    allocate_field_buffer<span class="op">(&amp;</span>cfg<span class="op">,</span> registered_fields<span class="op">);</span></span>
+<span id="cb1-101">  sample_fields<span class="op">(&amp;</span>cfg<span class="op">,</span> field<span class="op">,</span> registered_fields<span class="op">);</span></span>
+<span id="cb1-102"></span>
+<span id="cb1-103">  <span class="dt">FILE</span> <span class="op">*</span> fp <span class="op">=</span> ferr<span class="op">;</span></span>
+<span id="cb1-104">  write_fields<span class="op">(&amp;</span>cfg<span class="op">,</span> field<span class="op">,</span> registered_fields<span class="op">,</span> fp<span class="op">);</span></span>
+<span id="cb1-105">  cleanup_output<span class="op">(</span>fp<span class="op">,</span> field<span class="op">);</span></span>
+<span id="cb1-106"><span class="op">}</span></span>
+<span id="cb1-107"></span>
+<span id="cb1-108"><span class="dt">static</span> <span class="dt">int</span> parse_arguments<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[],</span></span>
+<span id="cb1-109">                           extraction_config <span class="op">*</span>cfg<span class="op">)</span></span>
+<span id="cb1-110"><span class="op">{</span></span>
+<span id="cb1-111">  <span class="co">/** Read CLI arguments and guard against invalid bounds/grid sizes. */</span></span>
+<span id="cb1-112">  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">!=</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-113">    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Error: Expected 6 arguments</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb1-114">    fprintf<span class="op">(</span>stderr<span class="op">,</span></span>
+<span id="cb1-115">            <span class="st">"Usage: </span><span class="sc">%s</span><span class="st"> &lt;filename&gt; &lt;xmin&gt; &lt;ymin&gt; "</span></span>
+<span id="cb1-116">            <span class="st">"&lt;xmax&gt; &lt;ymax&gt; &lt;ny&gt;</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb1-117">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-118">  <span class="op">}</span></span>
+<span id="cb1-119"></span>
+<span id="cb1-120">  snprintf<span class="op">(</span>cfg<span class="op">-&gt;</span>filename<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>cfg<span class="op">-&gt;</span>filename<span class="op">),</span> <span class="st">"</span><span class="sc">%s</span><span class="st">"</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb1-121">  cfg<span class="op">-&gt;</span>xmin <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">2</span><span class="op">]);</span></span>
+<span id="cb1-122">  cfg<span class="op">-&gt;</span>ymin <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">3</span><span class="op">]);</span></span>
+<span id="cb1-123">  cfg<span class="op">-&gt;</span>xmax <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">4</span><span class="op">]);</span></span>
+<span id="cb1-124">  cfg<span class="op">-&gt;</span>ymax <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">5</span><span class="op">]);</span></span>
+<span id="cb1-125">  cfg<span class="op">-&gt;</span>ny <span class="op">=</span> atoi<span class="op">(</span>argv<span class="op">[</span><span class="dv">6</span><span class="op">]);</span></span>
+<span id="cb1-126"></span>
+<span id="cb1-127">  <span class="cf">if</span> <span class="op">(</span>cfg<span class="op">-&gt;</span>ny <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-128">    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Error: ny must be positive.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb1-129">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-130">  <span class="op">}</span></span>
+<span id="cb1-131"></span>
+<span id="cb1-132">  <span class="cf">if</span> <span class="op">(</span>cfg<span class="op">-&gt;</span>xmax <span class="op">&lt;=</span> cfg<span class="op">-&gt;</span>xmin <span class="op">||</span> cfg<span class="op">-&gt;</span>ymax <span class="op">&lt;=</span> cfg<span class="op">-&gt;</span>ymin<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-133">    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Error: Bounds must satisfy xmax&gt;xmin "</span></span>
+<span id="cb1-134">                    <span class="st">"and ymax&gt;ymin.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb1-135">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-136">  <span class="op">}</span></span>
+<span id="cb1-137"></span>
+<span id="cb1-138">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-139"><span class="op">}</span></span>
+<span id="cb1-140"></span>
+<span id="cb1-141"><span class="dt">static</span> <span class="dt">int</span> configure_grid<span class="op">(</span>extraction_config <span class="op">*</span>cfg<span class="op">)</span></span>
+<span id="cb1-142"><span class="op">{</span></span>
+<span id="cb1-143">  <span class="co">/** Translate bounds and ny into nx, Δx, Δy for regular sampling. */</span></span>
+<span id="cb1-144">  cfg<span class="op">-&gt;</span>Deltay <span class="op">=</span> <span class="op">(</span>cfg<span class="op">-&gt;</span>ymax <span class="op">-</span> cfg<span class="op">-&gt;</span>ymin<span class="op">)/((</span><span class="dt">double</span><span class="op">)</span> cfg<span class="op">-&gt;</span>ny<span class="op">);</span></span>
+<span id="cb1-145">  cfg<span class="op">-&gt;</span>nx <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span> <span class="op">((</span>cfg<span class="op">-&gt;</span>xmax <span class="op">-</span> cfg<span class="op">-&gt;</span>xmin<span class="op">)/</span>cfg<span class="op">-&gt;</span>Deltay<span class="op">);</span></span>
+<span id="cb1-146"></span>
+<span id="cb1-147">  <span class="cf">if</span> <span class="op">(</span>cfg<span class="op">-&gt;</span>nx <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-148">    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Error: Computed nx &lt;= 0. "</span></span>
+<span id="cb1-149">                    <span class="st">"Check the provided bounds.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb1-150">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-151">  <span class="op">}</span></span>
+<span id="cb1-152"></span>
+<span id="cb1-153">  cfg<span class="op">-&gt;</span>Deltax <span class="op">=</span> <span class="op">(</span>cfg<span class="op">-&gt;</span>xmax <span class="op">-</span> cfg<span class="op">-&gt;</span>xmin<span class="op">)/((</span><span class="dt">double</span><span class="op">)</span> cfg<span class="op">-&gt;</span>nx<span class="op">);</span></span>
+<span id="cb1-154">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-155"><span class="op">}</span></span>
+<span id="cb1-156"></span>
+<span id="cb1-157"><span class="dt">static</span> <span class="dt">void</span> register_fields<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb1-158"><span class="op">{</span></span>
+<span id="cb1-159">  <span class="co">/**</span></span>
+<span id="cb1-160"><span class="co">   * Populate Basilisk list with each scalar field.</span></span>
+<span id="cb1-161"><span class="co">   * To add a new field, declare the scalar at the top and add it here.</span></span>
+<span id="cb1-162"><span class="co">   */</span></span>
+<span id="cb1-163">  field_list <span class="op">=</span> list_add<span class="op">(</span>field_list<span class="op">,</span> D2c<span class="op">);</span></span>
+<span id="cb1-164">  field_list <span class="op">=</span> list_add<span class="op">(</span>field_list<span class="op">,</span> vel<span class="op">);</span></span>
+<span id="cb1-165"><span class="op">}</span></span>
+<span id="cb1-166"></span>
+<span id="cb1-167"><span class="dt">static</span> <span class="dt">void</span> compute_fields<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb1-168"><span class="op">{</span></span>
+<span id="cb1-169">  <span class="co">/**</span></span>
+<span id="cb1-170"><span class="co">   * Dispatch compute callbacks for each field.</span></span>
+<span id="cb1-171"><span class="co">   * To add a new field, add a compute call here.</span></span>
+<span id="cb1-172"><span class="co">   */</span></span>
+<span id="cb1-173">  compute_D2c_field<span class="op">(</span>D2c<span class="op">);</span></span>
+<span id="cb1-174">  compute_velocity_field<span class="op">(</span>vel<span class="op">);</span></span>
+<span id="cb1-175"><span class="op">}</span></span>
+<span id="cb1-176"></span>
+<span id="cb1-177"><span class="dt">static</span> <span class="dt">double</span> <span class="op">**</span> allocate_field_buffer<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span></span>
+<span id="cb1-178">                                       <span class="dt">int</span> registered_fields<span class="op">)</span></span>
+<span id="cb1-179"><span class="op">{</span></span>
+<span id="cb1-180">  <span class="cf">return</span> <span class="op">(</span><span class="dt">double</span> <span class="op">**)</span> matrix_new <span class="op">(</span>cfg<span class="op">-&gt;</span>nx<span class="op">,</span> cfg<span class="op">-&gt;</span>ny <span class="op">+</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb1-181">                                 registered_fields<span class="op">*</span><span class="kw">sizeof</span><span class="op">(</span><span class="dt">double</span><span class="op">));</span></span>
+<span id="cb1-182"><span class="op">}</span></span>
+<span id="cb1-183"></span>
+<span id="cb1-184"><span class="dt">static</span> <span class="dt">void</span> sample_fields<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">,</span></span>
+<span id="cb1-185">                          <span class="dt">int</span> registered_fields<span class="op">)</span></span>
+<span id="cb1-186"><span class="op">{</span></span>
+<span id="cb1-187">  <span class="co">/**</span></span>
+<span id="cb1-188"><span class="co">   * Interpolate every registered scalar on the regular grid that we later dump.</span></span>
+<span id="cb1-189"><span class="co">   * The matrix layout follows Basilisk's `matrix_new`: row-major on i (x),</span></span>
+<span id="cb1-190"><span class="co">   * with contiguous blocks of `registered_fields` entries per (i, j).</span></span>
+<span id="cb1-191"><span class="co">   */</span></span>
+<span id="cb1-192">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> cfg<span class="op">-&gt;</span>nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-193">    <span class="dt">double</span> x <span class="op">=</span> cfg<span class="op">-&gt;</span>Deltax<span class="op">*(</span>i <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> cfg<span class="op">-&gt;</span>xmin<span class="op">;</span></span>
+<span id="cb1-194">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> cfg<span class="op">-&gt;</span>ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-195">      <span class="dt">double</span> y <span class="op">=</span> cfg<span class="op">-&gt;</span>Deltay<span class="op">*(</span>j <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> cfg<span class="op">-&gt;</span>ymin<span class="op">;</span></span>
+<span id="cb1-196">      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-197">      <span class="cf">for</span> <span class="op">(</span>scalar s in field_list<span class="op">)</span></span>
+<span id="cb1-198">        field_buffer<span class="op">[</span>i<span class="op">][</span>registered_fields<span class="op">*</span>j <span class="op">+</span> k<span class="op">++]</span> <span class="op">=</span></span>
+<span id="cb1-199">          interpolate <span class="op">(</span>s<span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
+<span id="cb1-200">    <span class="op">}</span></span>
+<span id="cb1-201">  <span class="op">}</span></span>
+<span id="cb1-202"><span class="op">}</span></span>
+<span id="cb1-203"></span>
+<span id="cb1-204"><span class="dt">static</span> <span class="dt">void</span> write_fields<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">,</span></span>
+<span id="cb1-205">                         <span class="dt">int</span> registered_fields<span class="op">,</span> <span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">)</span></span>
+<span id="cb1-206"><span class="op">{</span></span>
+<span id="cb1-207">  <span class="co">/** Stream rows in the format: x y field0 field1 ... */</span></span>
+<span id="cb1-208">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> cfg<span class="op">-&gt;</span>nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-209">    <span class="dt">double</span> x <span class="op">=</span> cfg<span class="op">-&gt;</span>Deltax<span class="op">*(</span>i <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> cfg<span class="op">-&gt;</span>xmin<span class="op">;</span></span>
+<span id="cb1-210">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> cfg<span class="op">-&gt;</span>ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-211">      <span class="dt">double</span> y <span class="op">=</span> cfg<span class="op">-&gt;</span>Deltay<span class="op">*(</span>j <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> cfg<span class="op">-&gt;</span>ymin<span class="op">;</span></span>
+<span id="cb1-212">      fprintf <span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st">"</span><span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
+<span id="cb1-213">      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-214">      <span class="cf">for</span> <span class="op">(</span>scalar s in field_list<span class="op">)</span></span>
+<span id="cb1-215">        fprintf <span class="op">(</span>fp<span class="op">,</span> <span class="st">" </span><span class="sc">%g</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb1-216">                 field_buffer<span class="op">[</span>i<span class="op">][</span>registered_fields<span class="op">*</span>j <span class="op">+</span> k<span class="op">++]);</span></span>
+<span id="cb1-217">      fputc <span class="op">(</span><span class="ch">'</span><span class="sc">\n</span><span class="ch">'</span><span class="op">,</span> fp<span class="op">);</span></span>
+<span id="cb1-218">    <span class="op">}</span></span>
+<span id="cb1-219">  <span class="op">}</span></span>
+<span id="cb1-220"><span class="op">}</span></span>
+<span id="cb1-221"></span>
+<span id="cb1-222"><span class="dt">static</span> <span class="dt">void</span> cleanup_output<span class="op">(</span><span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">)</span></span>
+<span id="cb1-223"><span class="op">{</span></span>
+<span id="cb1-224">  fflush <span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb1-225">  fclose <span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb1-226">  matrix_free <span class="op">(</span>field_buffer<span class="op">);</span></span>
+<span id="cb1-227"><span class="op">}</span></span>
+<span id="cb1-228"></span>
+<span id="cb1-229"><span class="co">/**</span></span>
+<span id="cb1-230"><span class="co"> * </span><span class="an">@brief</span><span class="co"> Compute log10(D²) where D² is the second invariant of the strain</span></span>
+<span id="cb1-231"><span class="co"> * rate tensor.</span></span>
+<span id="cb1-232"><span class="co"> *</span></span>
+<span id="cb1-233"><span class="co"> * Geometry-dependent formulation:</span></span>
+<span id="cb1-234"><span class="co"> *</span></span>
+<span id="cb1-235"><span class="co"> * Axisymmetric (AXI=1, x=radial, y=axial):</span></span>
+<span id="cb1-236"><span class="co"> *   D11 = ∂u_y/∂y      (axial velocity gradient)</span></span>
+<span id="cb1-237"><span class="co"> *   D22 = u_y/y        (azimuthal component from cylindrical geometry)</span></span>
+<span id="cb1-238"><span class="co"> *   D33 = ∂u_x/∂x      (radial velocity gradient)</span></span>
+<span id="cb1-239"><span class="co"> *   D13 = (∂u_y/∂x + ∂u_x/∂y)/2  (shear component)</span></span>
+<span id="cb1-240"><span class="co"> *   D² = D11² + D22² + D33² + 2*D13²</span></span>
+<span id="cb1-241"><span class="co"> *</span></span>
+<span id="cb1-242"><span class="co"> * 2D Cartesian (AXI=0, x and y coordinates):</span></span>
+<span id="cb1-243"><span class="co"> *   D11 = ∂u_y/∂y</span></span>
+<span id="cb1-244"><span class="co"> *   D33 = ∂u_x/∂x</span></span>
+<span id="cb1-245"><span class="co"> *   D13 = (∂u_y/∂x + ∂u_x/∂y)/2</span></span>
+<span id="cb1-246"><span class="co"> *   D² = D11² + D33² + 2*D13²  (no D22 term)</span></span>
+<span id="cb1-247"><span class="co"> *</span></span>
+<span id="cb1-248"><span class="co"> * Returns log10(D²) for positive values, -10 otherwise (floor for</span></span>
+<span id="cb1-249"><span class="co"> * visualization). Shown throughout the entire domain.</span></span>
+<span id="cb1-250"><span class="co"> */</span></span>
+<span id="cb1-251"><span class="dt">static</span> <span class="dt">void</span> compute_D2c_field<span class="op">(</span>scalar target<span class="op">)</span></span>
+<span id="cb1-252"><span class="op">{</span></span>
+<span id="cb1-253">  foreach<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-254">    <span class="dt">double</span> D11 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,-</span><span class="dv">1</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">);</span></span>
+<span id="cb1-255"><span class="pp">#if AXI</span></span>
+<span id="cb1-256">    <span class="dt">double</span> D22 <span class="op">=</span> <span class="op">(</span>y <span class="op">&gt;</span> <span class="fl">1e-10</span><span class="op">)</span> <span class="op">?</span> u<span class="op">.</span>y<span class="op">[]/</span>y <span class="op">:</span> <span class="fl">0.0</span><span class="op">;</span>  <span class="co">// Epsilon guard for axis</span></span>
+<span id="cb1-257"><span class="pp">#endif</span></span>
+<span id="cb1-258">    <span class="dt">double</span> D33 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>x<span class="op">[</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[-</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">);</span></span>
+<span id="cb1-259">    <span class="dt">double</span> D13 <span class="op">=</span></span>
+<span id="cb1-260">      <span class="fl">0.5</span><span class="op">*((</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[-</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">+</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,-</span><span class="dv">1</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">));</span></span>
+<span id="cb1-261"><span class="pp">#if AXI</span></span>
+<span id="cb1-262">    <span class="dt">double</span> D2 <span class="op">=</span> sq<span class="op">(</span>D11<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D22<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D33<span class="op">)</span> <span class="op">+</span> <span class="fl">2.</span><span class="op">*</span>sq<span class="op">(</span>D13<span class="op">);</span></span>
+<span id="cb1-263"><span class="pp">#else</span></span>
+<span id="cb1-264">    <span class="dt">double</span> D2 <span class="op">=</span> sq<span class="op">(</span>D11<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D33<span class="op">)</span> <span class="op">+</span> <span class="fl">2.</span><span class="op">*</span>sq<span class="op">(</span>D13<span class="op">);</span></span>
+<span id="cb1-265"><span class="pp">#endif</span></span>
+<span id="cb1-266">    target<span class="op">[]</span> <span class="op">=</span> D2<span class="op">;</span></span>
+<span id="cb1-267">    <span class="cf">if</span> <span class="op">(</span>target<span class="op">[]</span> <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">)</span></span>
+<span id="cb1-268">      target<span class="op">[]</span> <span class="op">=</span> log<span class="op">(</span>target<span class="op">[])/</span>log<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb1-269">    <span class="cf">else</span></span>
+<span id="cb1-270">      target<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
+<span id="cb1-271">  <span class="op">}</span></span>
+<span id="cb1-272"><span class="op">}</span></span>
+<span id="cb1-273"></span>
+<span id="cb1-274"><span class="co">/**</span></span>
+<span id="cb1-275"><span class="co"> * </span><span class="an">@brief</span><span class="co"> Compute velocity magnitude.</span></span>
+<span id="cb1-276"><span class="co"> *</span></span>
+<span id="cb1-277"><span class="co"> * Geometry-independent calculation:</span></span>
+<span id="cb1-278"><span class="co"> *   Axisymmetric (AXI=1): u.x=radial, u.y=axial</span></span>
+<span id="cb1-279"><span class="co"> *   2D Cartesian (AXI=0): u.x=x-component, u.y=y-component</span></span>
+<span id="cb1-280"><span class="co"> *</span></span>
+<span id="cb1-281"><span class="co"> * Returns |u| = sqrt(u_x² + u_y²).</span></span>
+<span id="cb1-282"><span class="co"> */</span></span>
+<span id="cb1-283"><span class="dt">static</span> <span class="dt">void</span> compute_velocity_field<span class="op">(</span>scalar target<span class="op">)</span></span>
+<span id="cb1-284"><span class="op">{</span></span>
+<span id="cb1-285">  foreach<span class="op">()</span></span>
+<span id="cb1-286">    target<span class="op">[]</span> <span class="op">=</span> sqrt<span class="op">(</span>sq<span class="op">(</span>u<span class="op">.</span>x<span class="op">[])</span> <span class="op">+</span> sq<span class="op">(</span>u<span class="op">.</span>y<span class="op">[]));</span></span>
+<span id="cb1-287"><span class="op">}</span></span></code></pre></div></div>
 
-                <p>/* Title: getting Data from simulation snapshot #
-                Author: Vatsal Sanjay # vatsal.sanjay@comphy-lab.org #
-                CoMPhy Lab # Durham University # Last updated: Jan
-                2026</p>
-                <p>#include “utils.h” #include “output.h”</p>
-                <ul>
-                <li>Geometry configuration: Set AXI=1 for axisymmetric,
-                AXI=0 for 2D Cartesian.</li>
-                <li><ul>
-                <li>Axisymmetric: x=radial, y=axial (includes azimuthal
-                D22 term)</li>
-                </ul></li>
-                <li><ul>
-                <li>2D Cartesian: x=x-coordinate, y=y-coordinate (no D22
-                term)</li>
-                </ul></li>
-                <li></li>
-                <li>To change geometry:</li>
-                <li>Method 1: Edit line 22 below - change “AXI 1” to
-                “AXI 0” for 2D</li>
-                <li>Method 2: Compile with flag: qcc -DAXI=0 … (for 2D
-                executable)</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#ifndef AXI</span></span>
-<span id="cb1-2"><span class="pp">#define AXI</span><span class="co">// Default to axisymmetric</span></span>
-<span id="cb1-3"><span class="pp">#endif</span></span>
-<span id="cb1-4"></span>
-<span id="cb1-5">scalar f<span class="op">[];</span></span>
-<span id="cb1-6">vector u<span class="op">[];</span></span></code></pre></div></div>
-                <ul>
-                <li>Lightweight utility for extracting Basilisk snapshot
-                data on a structured</li>
-                <li>Cartesian sampling grid. The workflow is
-                intentionally linear:</li>
-                <li><ol type="1">
-                <li>Parse CLI bounds/grid spacing into
-                <code>extraction_config</code>.</li>
-                </ol></li>
-                <li><ol start="2" type="1">
-                <li>Restore the snapshot
-                (<code>restore(file=...)</code>).</li>
-                </ol></li>
-                <li><ol start="3" type="1">
-                <li>Register each derived scalar in
-                <code>field_list</code>.</li>
-                </ol></li>
-                <li><ol start="4" type="1">
-                <li>Compute fields and interpolate them onto a regular
-                grid.</li>
-                </ol></li>
-                <li><ol start="5" type="1">
-                <li>Stream x, y, &lt;fields…&gt; rows to stderr (used as
-                output pipe).</li>
-                </ol></li>
-                <li></li>
-                <li>To add a new derived quantity (e.g., Aij):</li>
-                <li><ol type="1">
-                <li>Declare scalar: <code>scalar Aij[];</code> (line
-                ~38)</li>
-                </ol></li>
-                <li><ol start="2" type="1">
-                <li>Register in <code>register_fields()</code>:
-                <code>field_list = list_add(field_list, Aij);</code></li>
-                </ol></li>
-                <li><ol start="3" type="1">
-                <li>Compute in <code>compute_fields()</code>:
-                <code>compute_Aij_field(Aij);</code></li>
-                </ol></li>
-                <li><ol start="4" type="1">
-                <li>Write compute function:
-                <code>static void compute_Aij_field(scalar target) { ... }</code></li>
-                </ol></li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
-<span id="cb2-2">  <span class="dt">char</span> filename<span class="op">[</span><span class="dv">4096</span><span class="op">];</span></span>
-<span id="cb2-3">  <span class="dt">double</span> xmin<span class="op">,</span> ymin<span class="op">,</span> xmax<span class="op">,</span> ymax<span class="op">;</span></span>
-<span id="cb2-4">  <span class="dt">double</span> Deltax<span class="op">,</span> Deltay<span class="op">;</span></span>
-<span id="cb2-5">  <span class="dt">int</span> nx<span class="op">,</span> ny<span class="op">;</span></span>
-<span id="cb2-6"><span class="op">}</span> extraction_config<span class="op">;</span></span>
-<span id="cb2-7"></span>
-<span id="cb2-8">scalar D2c<span class="op">[],</span> vel<span class="op">[];</span></span>
-<span id="cb2-9">scalar <span class="op">*</span> field_list <span class="op">=</span> NULL<span class="op">;</span></span>
-<span id="cb2-10"></span>
-<span id="cb2-11"><span class="dt">static</span> <span class="dt">int</span> parse_arguments<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[],</span></span>
-<span id="cb2-12">                           extraction_config <span class="op">*</span>cfg<span class="op">);</span></span>
-<span id="cb2-13"><span class="dt">static</span> <span class="dt">int</span> configure_grid<span class="op">(</span>extraction_config <span class="op">*</span>cfg<span class="op">);</span></span>
-<span id="cb2-14"><span class="dt">static</span> <span class="dt">void</span> register_fields<span class="op">(</span><span class="dt">void</span><span class="op">);</span></span>
-<span id="cb2-15"><span class="dt">static</span> <span class="dt">void</span> compute_fields<span class="op">(</span><span class="dt">void</span><span class="op">);</span></span>
-<span id="cb2-16"><span class="dt">static</span> <span class="dt">double</span> <span class="op">**</span> allocate_field_buffer<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span></span>
-<span id="cb2-17">                                       <span class="dt">int</span> field_count<span class="op">);</span></span>
-<span id="cb2-18"><span class="dt">static</span> <span class="dt">void</span> sample_fields<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">,</span></span>
-<span id="cb2-19">                          <span class="dt">int</span> field_count<span class="op">);</span></span>
-<span id="cb2-20"><span class="dt">static</span> <span class="dt">void</span> write_fields<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">,</span></span>
-<span id="cb2-21">                         <span class="dt">int</span> field_count<span class="op">,</span> <span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">);</span></span>
-<span id="cb2-22"><span class="dt">static</span> <span class="dt">void</span> cleanup_output<span class="op">(</span><span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">);</span></span>
-<span id="cb2-23"><span class="dt">static</span> <span class="dt">void</span> compute_D2c_field<span class="op">(</span>scalar target<span class="op">);</span></span>
-<span id="cb2-24"><span class="dt">static</span> <span class="dt">void</span> compute_velocity_field<span class="op">(</span>scalar target<span class="op">);</span></span></code></pre></div></div>
-                <ul>
-                <li><span class="citation"
-                data-cites="brief">@brief</span> Entry point for
-                simulation snapshot extraction and processing.</li>
-                <li></li>
-                <li>This function validates command-line arguments and
-                orchestrates the simulation</li>
-                <li>data restoration, derivative and velocity
-                computations, and interpolation onto</li>
-                <li>a grid. It expects the program name followed by
-                exactly six parameters:</li>
-                <li>a filename, the lower bounds (xmin and ymin), the
-                upper bounds (xmax and ymax), and</li>
-                <li>the number of divisions along the y-axis (ny). If
-                the argument count is incorrect,</li>
-                <li>an error message and usage instructions are printed
-                to stderr and the program exits</li>
-                <li>with a status of 1.</li>
-                <li></li>
-                <li><span class="citation"
-                data-cites="param">@param</span> a The total number of
-                command-line arguments.</li>
-                <li><span class="citation"
-                data-cites="param">@param</span> arguments Array of
-                command-line argument strings, where arguments[0] is
-                the</li>
-                <li>program name and the remaining elements provide the
-                required simulation parameters.</li>
-                <li></li>
-                <li><span class="citation"
-                data-cites="return">@return</span> int Exit status of
-                the program (1 on error, 0 on success).</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1">  <span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>arguments<span class="op">[])</span></span>
-<span id="cb3-2"><span class="op">{</span></span>
-<span id="cb3-3">  extraction_config cfg<span class="op">;</span></span>
-<span id="cb3-4">  <span class="cf">if</span> <span class="op">(!</span>parse_arguments<span class="op">(</span>a<span class="op">,</span> arguments<span class="op">,</span> <span class="op">&amp;</span>cfg<span class="op">))</span></span>
-<span id="cb3-5">    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb3-6"></span>
-<span id="cb3-7">  <span class="cf">if</span> <span class="op">(!</span>configure_grid<span class="op">(&amp;</span>cfg<span class="op">))</span></span>
-<span id="cb3-8">    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb3-9"></span>
-<span id="cb3-10">  register_fields<span class="op">();</span></span>
-<span id="cb3-11">  restore <span class="op">(</span>file <span class="op">=</span> cfg<span class="op">.</span>filename<span class="op">);</span></span>
-<span id="cb3-12">  compute_fields<span class="op">();</span></span>
-<span id="cb3-13"></span>
-<span id="cb3-14">  <span class="dt">int</span> registered_fields <span class="op">=</span> list_len<span class="op">(</span>field_list<span class="op">);</span></span>
-<span id="cb3-15">  <span class="dt">double</span> <span class="op">**</span> field <span class="op">=</span></span>
-<span id="cb3-16">    allocate_field_buffer<span class="op">(&amp;</span>cfg<span class="op">,</span> registered_fields<span class="op">);</span></span>
-<span id="cb3-17">  sample_fields<span class="op">(&amp;</span>cfg<span class="op">,</span> field<span class="op">,</span> registered_fields<span class="op">);</span></span>
-<span id="cb3-18"></span>
-<span id="cb3-19">  <span class="dt">FILE</span> <span class="op">*</span> fp <span class="op">=</span> ferr<span class="op">;</span></span>
-<span id="cb3-20">  write_fields<span class="op">(&amp;</span>cfg<span class="op">,</span> field<span class="op">,</span> registered_fields<span class="op">,</span> fp<span class="op">);</span></span>
-<span id="cb3-21">  cleanup_output<span class="op">(</span>fp<span class="op">,</span> field<span class="op">);</span></span>
-<span id="cb3-22"><span class="op">}</span></span>
-<span id="cb3-23"></span>
-<span id="cb3-24"><span class="dt">static</span> <span class="dt">int</span> parse_arguments<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[],</span></span>
-<span id="cb3-25">                           extraction_config <span class="op">*</span>cfg<span class="op">)</span></span>
-<span id="cb3-26"><span class="op">{</span></span></code></pre></div></div>
-                <p>Read CLI arguments and guard against invalid
-                bounds/grid sizes.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1">  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">!=</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-2">    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Error: Expected 6 arguments</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb4-3">    fprintf<span class="op">(</span>stderr<span class="op">,</span></span>
-<span id="cb4-4">            <span class="st">&quot;Usage: %s &lt;filename&gt; &lt;xmin&gt; &lt;ymin&gt; &quot;</span></span>
-<span id="cb4-5">            <span class="st">&quot;&lt;xmax&gt; &lt;ymax&gt; &lt;ny&gt;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
-<span id="cb4-6">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb4-7">  <span class="op">}</span></span>
-<span id="cb4-8"></span>
-<span id="cb4-9">  snprintf<span class="op">(</span>cfg<span class="op">-&gt;</span>filename<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>cfg<span class="op">-&gt;</span>filename<span class="op">),</span> <span class="st">&quot;%s&quot;</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
-<span id="cb4-10">  cfg<span class="op">-&gt;</span>xmin <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">2</span><span class="op">]);</span></span>
-<span id="cb4-11">  cfg<span class="op">-&gt;</span>ymin <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">3</span><span class="op">]);</span></span>
-<span id="cb4-12">  cfg<span class="op">-&gt;</span>xmax <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">4</span><span class="op">]);</span></span>
-<span id="cb4-13">  cfg<span class="op">-&gt;</span>ymax <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">5</span><span class="op">]);</span></span>
-<span id="cb4-14">  cfg<span class="op">-&gt;</span>ny <span class="op">=</span> atoi<span class="op">(</span>argv<span class="op">[</span><span class="dv">6</span><span class="op">]);</span></span>
-<span id="cb4-15"></span>
-<span id="cb4-16">  <span class="cf">if</span> <span class="op">(</span>cfg<span class="op">-&gt;</span>ny <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-17">    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Error: ny must be positive.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb4-18">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb4-19">  <span class="op">}</span></span>
-<span id="cb4-20"></span>
-<span id="cb4-21">  <span class="cf">if</span> <span class="op">(</span>cfg<span class="op">-&gt;</span>xmax <span class="op">&lt;=</span> cfg<span class="op">-&gt;</span>xmin <span class="op">||</span> cfg<span class="op">-&gt;</span>ymax <span class="op">&lt;=</span> cfg<span class="op">-&gt;</span>ymin<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-22">    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Error: Bounds must satisfy xmax&gt;xmin &quot;</span></span>
-<span id="cb4-23">                    <span class="st">&quot;and ymax&gt;ymin.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb4-24">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb4-25">  <span class="op">}</span></span>
-<span id="cb4-26"></span>
-<span id="cb4-27">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb4-28"><span class="op">}</span></span>
-<span id="cb4-29"></span>
-<span id="cb4-30"><span class="dt">static</span> <span class="dt">int</span> configure_grid<span class="op">(</span>extraction_config <span class="op">*</span>cfg<span class="op">)</span></span>
-<span id="cb4-31"><span class="op">{</span></span></code></pre></div></div>
-                <p>Translate bounds and ny into nx, Δx, Δy for regular
-                sampling.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1">  cfg<span class="op">-&gt;</span>Deltay <span class="op">=</span> <span class="op">(</span>cfg<span class="op">-&gt;</span>ymax <span class="op">-</span> cfg<span class="op">-&gt;</span>ymin<span class="op">)/((</span><span class="dt">double</span><span class="op">)</span> cfg<span class="op">-&gt;</span>ny<span class="op">);</span></span>
-<span id="cb5-2">  cfg<span class="op">-&gt;</span>nx <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span> <span class="op">((</span>cfg<span class="op">-&gt;</span>xmax <span class="op">-</span> cfg<span class="op">-&gt;</span>xmin<span class="op">)/</span>cfg<span class="op">-&gt;</span>Deltay<span class="op">);</span></span>
-<span id="cb5-3"></span>
-<span id="cb5-4">  <span class="cf">if</span> <span class="op">(</span>cfg<span class="op">-&gt;</span>nx <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-5">    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Error: Computed nx &lt;= 0. &quot;</span></span>
-<span id="cb5-6">                    <span class="st">&quot;Check the provided bounds.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb5-7">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb5-8">  <span class="op">}</span></span>
-<span id="cb5-9"></span>
-<span id="cb5-10">  cfg<span class="op">-&gt;</span>Deltax <span class="op">=</span> <span class="op">(</span>cfg<span class="op">-&gt;</span>xmax <span class="op">-</span> cfg<span class="op">-&gt;</span>xmin<span class="op">)/((</span><span class="dt">double</span><span class="op">)</span> cfg<span class="op">-&gt;</span>nx<span class="op">);</span></span>
-<span id="cb5-11">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb5-12"><span class="op">}</span></span>
-<span id="cb5-13"></span>
-<span id="cb5-14"><span class="dt">static</span> <span class="dt">void</span> register_fields<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
-<span id="cb5-15"><span class="op">{</span></span></code></pre></div></div>
-                <ul>
-                <li>Populate Basilisk list with each scalar field.</li>
-                <li>To add a new field, declare the scalar at the top
-                and add it here.</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1">  field_list <span class="op">=</span> list_add<span class="op">(</span>field_list<span class="op">,</span> D2c<span class="op">);</span></span>
-<span id="cb6-2">  field_list <span class="op">=</span> list_add<span class="op">(</span>field_list<span class="op">,</span> vel<span class="op">);</span></span>
-<span id="cb6-3"><span class="op">}</span></span>
-<span id="cb6-4"></span>
-<span id="cb6-5"><span class="dt">static</span> <span class="dt">void</span> compute_fields<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
-<span id="cb6-6"><span class="op">{</span></span></code></pre></div></div>
-                <ul>
-                <li>Dispatch compute callbacks for each field.</li>
-                <li>To add a new field, add a compute call here.</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1">  compute_D2c_field<span class="op">(</span>D2c<span class="op">);</span></span>
-<span id="cb7-2">  compute_velocity_field<span class="op">(</span>vel<span class="op">);</span></span>
-<span id="cb7-3"><span class="op">}</span></span>
-<span id="cb7-4"></span>
-<span id="cb7-5"><span class="dt">static</span> <span class="dt">double</span> <span class="op">**</span> allocate_field_buffer<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span></span>
-<span id="cb7-6">                                       <span class="dt">int</span> registered_fields<span class="op">)</span></span>
-<span id="cb7-7"><span class="op">{</span></span>
-<span id="cb7-8">  <span class="cf">return</span> <span class="op">(</span><span class="dt">double</span> <span class="op">**)</span> matrix_new <span class="op">(</span>cfg<span class="op">-&gt;</span>nx<span class="op">,</span> cfg<span class="op">-&gt;</span>ny <span class="op">+</span> <span class="dv">1</span><span class="op">,</span></span>
-<span id="cb7-9">                                 registered_fields<span class="op">*</span><span class="kw">sizeof</span><span class="op">(</span><span class="dt">double</span><span class="op">));</span></span>
-<span id="cb7-10"><span class="op">}</span></span>
-<span id="cb7-11"></span>
-<span id="cb7-12"><span class="dt">static</span> <span class="dt">void</span> sample_fields<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">,</span></span>
-<span id="cb7-13">                          <span class="dt">int</span> registered_fields<span class="op">)</span></span>
-<span id="cb7-14"><span class="op">{</span></span></code></pre></div></div>
-                <ul>
-                <li>Interpolate every registered scalar on the regular
-                grid that we later dump.</li>
-                <li>The matrix layout follows Basilisk’s
-                <code>matrix_new</code>: row-major on i (x),</li>
-                <li>with contiguous blocks of
-                <code>registered_fields</code> entries per (i, j).</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> cfg<span class="op">-&gt;</span>nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb8-2">    <span class="dt">double</span> x <span class="op">=</span> cfg<span class="op">-&gt;</span>Deltax<span class="op">*(</span>i <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> cfg<span class="op">-&gt;</span>xmin<span class="op">;</span></span>
-<span id="cb8-3">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> cfg<span class="op">-&gt;</span>ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb8-4">      <span class="dt">double</span> y <span class="op">=</span> cfg<span class="op">-&gt;</span>Deltay<span class="op">*(</span>j <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> cfg<span class="op">-&gt;</span>ymin<span class="op">;</span></span>
-<span id="cb8-5">      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-6">      <span class="cf">for</span> <span class="op">(</span>scalar s in field_list<span class="op">)</span></span>
-<span id="cb8-7">        field_buffer<span class="op">[</span>i<span class="op">][</span>registered_fields<span class="op">*</span>j <span class="op">+</span> k<span class="op">++]</span> <span class="op">=</span></span>
-<span id="cb8-8">          interpolate <span class="op">(</span>s<span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
-<span id="cb8-9">    <span class="op">}</span></span>
-<span id="cb8-10">  <span class="op">}</span></span>
-<span id="cb8-11"><span class="op">}</span></span>
-<span id="cb8-12"></span>
-<span id="cb8-13"><span class="dt">static</span> <span class="dt">void</span> write_fields<span class="op">(</span><span class="dt">const</span> extraction_config <span class="op">*</span>cfg<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">,</span></span>
-<span id="cb8-14">                         <span class="dt">int</span> registered_fields<span class="op">,</span> <span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">)</span></span>
-<span id="cb8-15"><span class="op">{</span></span></code></pre></div></div>
-                <p>Stream rows in the format: x y field0 field1 …</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb9-1">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> cfg<span class="op">-&gt;</span>nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb9-2">    <span class="dt">double</span> x <span class="op">=</span> cfg<span class="op">-&gt;</span>Deltax<span class="op">*(</span>i <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> cfg<span class="op">-&gt;</span>xmin<span class="op">;</span></span>
-<span id="cb9-3">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> cfg<span class="op">-&gt;</span>ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb9-4">      <span class="dt">double</span> y <span class="op">=</span> cfg<span class="op">-&gt;</span>Deltay<span class="op">*(</span>j <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> cfg<span class="op">-&gt;</span>ymin<span class="op">;</span></span>
-<span id="cb9-5">      fprintf <span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;%g %g&quot;</span><span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
-<span id="cb9-6">      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb9-7">      <span class="cf">for</span> <span class="op">(</span>scalar s in field_list<span class="op">)</span></span>
-<span id="cb9-8">        fprintf <span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot; %g&quot;</span><span class="op">,</span></span>
-<span id="cb9-9">                 field_buffer<span class="op">[</span>i<span class="op">][</span>registered_fields<span class="op">*</span>j <span class="op">+</span> k<span class="op">++]);</span></span>
-<span id="cb9-10">      fputc <span class="op">(</span><span class="ch">&#39;\n&#39;</span><span class="op">,</span> fp<span class="op">);</span></span>
-<span id="cb9-11">    <span class="op">}</span></span>
-<span id="cb9-12">  <span class="op">}</span></span>
-<span id="cb9-13"><span class="op">}</span></span>
-<span id="cb9-14"></span>
-<span id="cb9-15"><span class="dt">static</span> <span class="dt">void</span> cleanup_output<span class="op">(</span><span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">,</span> <span class="dt">double</span> <span class="op">**</span>field_buffer<span class="op">)</span></span>
-<span id="cb9-16"><span class="op">{</span></span>
-<span id="cb9-17">  fflush <span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb9-18">  fclose <span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb9-19">  matrix_free <span class="op">(</span>field_buffer<span class="op">);</span></span>
-<span id="cb9-20"><span class="op">}</span></span></code></pre></div></div>
-                <ul>
-                <li><span class="citation"
-                data-cites="brief">@brief</span> Compute log10(D²) where
-                D² is the second invariant of the strain</li>
-                <li>rate tensor.</li>
-                <li></li>
-                <li>Geometry-dependent formulation:</li>
-                <li></li>
-                <li>Axisymmetric (AXI=1, x=radial, y=axial):</li>
-                <li>D11 = ∂u_y/∂y (axial velocity gradient)</li>
-                <li>D22 = u_y/y (azimuthal component from cylindrical
-                geometry)</li>
-                <li>D33 = ∂u_x/∂x (radial velocity gradient)</li>
-                <li>D13 = (∂u_y/∂x + ∂u_x/∂y)/2 (shear component)</li>
-                <li>D² = D11² + D22² + D33² + 2*D13²</li>
-                <li></li>
-                <li>2D Cartesian (AXI=0, x and y coordinates):</li>
-                <li>D11 = ∂u_y/∂y</li>
-                <li>D33 = ∂u_x/∂x</li>
-                <li>D13 = (∂u_y/∂x + ∂u_x/∂y)/2</li>
-                <li>D² = D11² + D33² + 2*D13² (no D22 term)</li>
-                <li></li>
-                <li>Returns log10(D²) for positive values, -10 otherwise
-                (floor for</li>
-                <li>visualization). Shown throughout the entire
-                domain.</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><span class="dt">static</span> <span class="dt">void</span> compute_D2c_field<span class="op">(</span>scalar target<span class="op">)</span></span>
-<span id="cb10-2"><span class="op">{</span></span>
-<span id="cb10-3">  foreach<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb10-4">    <span class="dt">double</span> D11 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,-</span><span class="dv">1</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">);</span></span>
-<span id="cb10-5"><span class="pp">#if AXI</span></span>
-<span id="cb10-6">    <span class="dt">double</span> D22 <span class="op">=</span> <span class="op">(</span>y <span class="op">&gt;</span> <span class="fl">1e-10</span><span class="op">)</span> <span class="op">?</span> u<span class="op">.</span>y<span class="op">[]/</span>y <span class="op">:</span> <span class="fl">0.0</span><span class="op">;</span>  <span class="co">// Epsilon guard for axis</span></span>
-<span id="cb10-7"><span class="pp">#endif</span></span>
-<span id="cb10-8">    <span class="dt">double</span> D33 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>x<span class="op">[</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[-</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">);</span></span>
-<span id="cb10-9">    <span class="dt">double</span> D13 <span class="op">=</span></span>
-<span id="cb10-10">      <span class="fl">0.5</span><span class="op">*((</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[-</span><span class="dv">1</span><span class="op">,</span><span class="dv">0</span><span class="op">]</span> <span class="op">+</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,-</span><span class="dv">1</span><span class="op">])/(</span><span class="dv">2</span><span class="op">*</span>Delta<span class="op">));</span></span>
-<span id="cb10-11"><span class="pp">#if AXI</span></span>
-<span id="cb10-12">    <span class="dt">double</span> D2 <span class="op">=</span> sq<span class="op">(</span>D11<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D22<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D33<span class="op">)</span> <span class="op">+</span> <span class="fl">2.</span><span class="op">*</span>sq<span class="op">(</span>D13<span class="op">);</span></span>
-<span id="cb10-13"><span class="pp">#else</span></span>
-<span id="cb10-14">    <span class="dt">double</span> D2 <span class="op">=</span> sq<span class="op">(</span>D11<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D33<span class="op">)</span> <span class="op">+</span> <span class="fl">2.</span><span class="op">*</span>sq<span class="op">(</span>D13<span class="op">);</span></span>
-<span id="cb10-15"><span class="pp">#endif</span></span>
-<span id="cb10-16">    target<span class="op">[]</span> <span class="op">=</span> D2<span class="op">;</span></span>
-<span id="cb10-17">    <span class="cf">if</span> <span class="op">(</span>target<span class="op">[]</span> <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">)</span></span>
-<span id="cb10-18">      target<span class="op">[]</span> <span class="op">=</span> log<span class="op">(</span>target<span class="op">[])/</span>log<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
-<span id="cb10-19">    else</span>
-<span id="cb10-20">      target<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
-<span id="cb10-21">  <span class="op">}</span></span>
-<span id="cb10-22"><span class="op">}</span></span></code></pre></div></div>
-                <ul>
-                <li><span class="citation"
-                data-cites="brief">@brief</span> Compute velocity
-                magnitude.</li>
-                <li></li>
-                <li>Geometry-independent calculation:</li>
-                <li>Axisymmetric (AXI=1): u.x=radial, u.y=axial</li>
-                <li>2D Cartesian (AXI=0): u.x=x-component,
-                u.y=y-component</li>
-                <li></li>
-                <li>Returns |u| = sqrt(u_x² + u_y²).</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><span class="dt">static</span> <span class="dt">void</span> compute_velocity_field<span class="op">(</span>scalar target<span class="op">)</span></span>
-<span id="cb11-2"><span class="op">{</span></span>
-<span id="cb11-3">  foreach<span class="op">()</span></span>
-<span id="cb11-4">    target<span class="op">[]</span> <span class="op">=</span> sqrt<span class="op">(</span>sq<span class="op">(</span>u<span class="op">.</span>x<span class="op">[])</span> <span class="op">+</span> sq<span class="op">(</span>u<span class="op">.</span>y<span class="op">[]));</span></span>
-<span id="cb11-5"><span class="op">}</span></span></code></pre></div></div>
             </div>
         </main>
 

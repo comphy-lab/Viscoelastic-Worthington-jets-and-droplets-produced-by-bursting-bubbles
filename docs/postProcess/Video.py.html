@@ -167,7 +167,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
-  <title>postProcess/Video.py | Viscoelastic Worthington Jets & Droplets Produced by Bursting Bubbles</title>
+  <title>postProcess/Video.py | Viscoelastic Worthington Jets &amp; Droplets Produced by Bursting Bubbles</title>
   
   <!-- Critical CSS for fastest paint -->
   <style>
@@ -201,7 +201,7 @@
   <meta name="description" content="Post-processing pipeline for Basilisk bubble bursting simulations. Overview -------- The helper executables postProcess/getFacet and postProcess/getData are ...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="domainbounds, draw_domain_outline, encode_video, log_status, plot_snapshot, plotstyle, process_timestep, radial_extent, rmin, runtimeconfig">
+  <meta name="keywords" content="add_colorbar, axial_extent, class, domainbounds, from, get_facets, get_field, main, parse_arguments, runtimeconfig">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles";</script>
@@ -422,33 +423,27 @@
                     </a>
                 </div>
                 
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="co"># Author: Vatsal Sanjay</span></span>
+                <div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="co"># Author: Vatsal Sanjay</span></span>
 <span id="cb1-2"><span class="co"># vatsal.sanjay@comphy-lab.org</span></span>
 <span id="cb1-3"><span class="co"># CoMPhy Lab</span></span>
 <span id="cb1-4"><span class="co"># Durham University</span></span>
 <span id="cb1-5"><span class="co"># Last updated: Jan 2026</span></span></code></pre></div></div>
-                <p>Post-processing pipeline for Basilisk bubble bursting
-                simulations.</p>
-                <h2 id="overview">Overview</h2>
-                <p>The helper executables
-                <code>postProcess/getFacet</code> and
-                <code>postProcess/getData</code> are compiled as part of
-                the Basilisk workflow. This Python wrapper shells out to
-                those binaries for every snapshot, reshapes the returned
-                grids, and renders axisymmetric visualisations with
-                strain-rate and velocity fields.</p>
-                <h2 id="usage">Usage</h2>
-                <p>Typical invocation from the repository root::</p>
-                <p>python3 postProcess/Video.py –caseToProcess
-                simulationCases/1000</p>
-                <p>Command-line switches expose all relevant knobs (grid
-                density, domain limits, time stride, CPU count). The
-                output directory is created on-demand and filled with
-                zero-padded PNG files compatible with downstream
-                stitching utilities.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><span class="im">import</span> argparse</span>
+<p>Post-processing pipeline for Basilisk bubble bursting
+simulations.</p>
+<h2 id="overview">Overview</h2>
+<p>The helper executables <code>postProcess/getFacet</code> and
+<code>postProcess/getData</code> are compiled as part of the Basilisk
+workflow. This Python wrapper shells out to those binaries for every
+snapshot, reshapes the returned grids, and renders axisymmetric
+visualisations with strain-rate and velocity fields.</p>
+<h2 id="usage">Usage</h2>
+<p>Typical invocation from the repository root::</p>
+<p>python3 postProcess/Video.py –caseToProcess simulationCases/1000</p>
+<p>Command-line switches expose all relevant knobs (grid density, domain
+limits, time stride, CPU count). The output directory is created
+on-demand and filled with zero-padded PNG files compatible with
+downstream stitching utilities.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><span class="im">import</span> argparse</span>
 <span id="cb2-2"><span class="im">import</span> multiprocessing <span class="im">as</span> mp</span>
 <span id="cb2-3"><span class="im">import</span> os</span>
 <span id="cb2-4"><span class="im">import</span> shutil</span>
@@ -465,31 +460,28 @@
 <span id="cb2-15"><span class="im">from</span> matplotlib.ticker <span class="im">import</span> StrMethodFormatter</span>
 <span id="cb2-16"></span>
 <span id="cb2-17"><span class="co"># Configure matplotlib with LaTeX if available, fallback otherwise</span></span>
-<span id="cb2-18">matplotlib.rcParams[<span class="st">&quot;font.family&quot;</span>] <span class="op">=</span> <span class="st">&quot;serif&quot;</span></span>
-<span id="cb2-19"><span class="cf">if</span> shutil.which(<span class="st">&quot;latex&quot;</span>):</span>
+<span id="cb2-18">matplotlib.rcParams[<span class="st">"font.family"</span>] <span class="op">=</span> <span class="st">"serif"</span></span>
+<span id="cb2-19"><span class="cf">if</span> shutil.which(<span class="st">"latex"</span>):</span>
 <span id="cb2-20">    <span class="cf">try</span>:</span>
-<span id="cb2-21">        matplotlib.rcParams[<span class="st">&quot;text.usetex&quot;</span>] <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb2-22">        matplotlib.rcParams[<span class="st">&quot;text.latex.preamble&quot;</span>] <span class="op">=</span> <span class="vs">r&quot;\usepackage</span><span class="sc">{amsmath}</span><span class="vs">&quot;</span></span>
+<span id="cb2-21">        matplotlib.rcParams[<span class="st">"text.usetex"</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb2-22">        matplotlib.rcParams[<span class="st">"text.latex.preamble"</span>] <span class="op">=</span> <span class="vs">r"</span><span class="er">\</span><span class="vs">usepackage{amsmath}"</span></span>
 <span id="cb2-23">    <span class="cf">except</span> <span class="pp">Exception</span>:</span>
-<span id="cb2-24">        matplotlib.rcParams[<span class="st">&quot;text.usetex&quot;</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb2-24">        matplotlib.rcParams[<span class="st">"text.usetex"</span>] <span class="op">=</span> <span class="va">False</span></span>
 <span id="cb2-25"><span class="cf">else</span>:</span>
-<span id="cb2-26">    matplotlib.rcParams[<span class="st">&quot;text.usetex&quot;</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb2-26">    matplotlib.rcParams[<span class="st">"text.usetex"</span>] <span class="op">=</span> <span class="va">False</span></span>
 <span id="cb2-27"></span>
 <span id="cb2-28"><span class="co"># Script directory for finding helper executables</span></span>
 <span id="cb2-29">SCRIPT_DIR <span class="op">=</span> os.path.dirname(os.path.abspath(<span class="va">__file__</span>))</span>
-<span id="cb2-30">HELPER_GETFACET <span class="op">=</span> os.path.join(SCRIPT_DIR, <span class="st">&quot;getFacet&quot;</span>)</span>
-<span id="cb2-31">HELPER_GETDATA <span class="op">=</span> os.path.join(SCRIPT_DIR, <span class="st">&quot;getData&quot;</span>)</span>
+<span id="cb2-30">HELPER_GETFACET <span class="op">=</span> os.path.join(SCRIPT_DIR, <span class="st">"getFacet"</span>)</span>
+<span id="cb2-31">HELPER_GETDATA <span class="op">=</span> os.path.join(SCRIPT_DIR, <span class="st">"getData"</span>)</span>
 <span id="cb2-32"></span>
 <span id="cb2-33"></span>
 <span id="cb2-34"><span class="at">@dataclass</span>(frozen<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb2-35"><span class="kw">class</span> DomainBounds:</span></code></pre></div></div>
-                <p>Symmetry-aware domain description in cylindrical
-                coordinates.</p>
-                <p>The code expects r in [rmin, rmax] with rmin &lt;= 0
-                to leverage the axis of symmetry; z spans freely between
-                zmin and zmax.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb3-1">    rmin: <span class="bu">float</span></span>
+<p>Symmetry-aware domain description in cylindrical coordinates.</p>
+<p>The code expects r in [rmin, rmax] with rmin &lt;= 0 to leverage the
+axis of symmetry; z spans freely between zmin and zmax.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1">    rmin: <span class="bu">float</span></span>
 <span id="cb3-2">    rmax: <span class="bu">float</span></span>
 <span id="cb3-3">    zmin: <span class="bu">float</span></span>
 <span id="cb3-4">    zmax: <span class="bu">float</span></span>
@@ -497,11 +489,10 @@
 <span id="cb3-6"></span>
 <span id="cb3-7"><span class="at">@dataclass</span>(frozen<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb3-8"><span class="kw">class</span> RuntimeConfig:</span></code></pre></div></div>
-                <p>Run-time knobs collected from CLI arguments.</p>
-                <p>Multiprocessing workers only need a single instance
-                of this struct, making later CLI additions painless.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb4-1">    cpus: <span class="bu">int</span></span>
+<p>Run-time knobs collected from CLI arguments.</p>
+<p>Multiprocessing workers only need a single instance of this struct,
+making later CLI additions painless.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1">    cpus: <span class="bu">int</span></span>
 <span id="cb4-2">    n_snapshots: <span class="bu">int</span></span>
 <span id="cb4-3">    grids_per_r: <span class="bu">int</span></span>
 <span id="cb4-4">    tsnap: <span class="bu">float</span></span>
@@ -530,17 +521,16 @@
 <span id="cb4-27"></span>
 <span id="cb4-28"><span class="at">@dataclass</span>(frozen<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb4-29"><span class="kw">class</span> PlotStyle:</span></code></pre></div></div>
-                <p>Single source of truth for plot-level choices.</p>
-                <p>Matplotlib tweaks become traceable: alter colours,
-                fonts, or geometry here and every rendered frame will
-                stay consistent without touching plotting logic.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb5-1">    figure_size: Tuple[<span class="bu">float</span>, <span class="bu">float</span>] <span class="op">=</span> (<span class="fl">19.20</span>, <span class="fl">10.80</span>)</span>
+<p>Single source of truth for plot-level choices.</p>
+<p>Matplotlib tweaks become traceable: alter colours, fonts, or geometry
+here and every rendered frame will stay consistent without touching
+plotting logic.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1">    figure_size: Tuple[<span class="bu">float</span>, <span class="bu">float</span>] <span class="op">=</span> (<span class="fl">19.20</span>, <span class="fl">10.80</span>)</span>
 <span id="cb5-2">    tick_label_size: <span class="bu">int</span> <span class="op">=</span> <span class="dv">20</span></span>
-<span id="cb5-3">    zero_axis_color: <span class="bu">str</span> <span class="op">=</span> <span class="st">&quot;grey&quot;</span></span>
-<span id="cb5-4">    axis_color: <span class="bu">str</span> <span class="op">=</span> <span class="st">&quot;black&quot;</span></span>
+<span id="cb5-3">    zero_axis_color: <span class="bu">str</span> <span class="op">=</span> <span class="st">"grey"</span></span>
+<span id="cb5-4">    axis_color: <span class="bu">str</span> <span class="op">=</span> <span class="st">"black"</span></span>
 <span id="cb5-5">    line_width: <span class="bu">float</span> <span class="op">=</span> <span class="fl">2.0</span></span>
-<span id="cb5-6">    interface_color: <span class="bu">str</span> <span class="op">=</span> <span class="st">&quot;#00B2FF&quot;</span></span>
+<span id="cb5-6">    interface_color: <span class="bu">str</span> <span class="op">=</span> <span class="st">"#00B2FF"</span></span>
 <span id="cb5-7">    colorbar_width: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.03</span></span>
 <span id="cb5-8">    left_colorbar_offset: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.04</span></span>
 <span id="cb5-9">    right_colorbar_offset: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.01</span></span>
@@ -548,13 +538,10 @@
 <span id="cb5-11"></span>
 <span id="cb5-12"><span class="at">@dataclass</span>(frozen<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb5-13"><span class="kw">class</span> SnapshotInfo:</span></code></pre></div></div>
-                <p>Metadata for an input snapshot and its output
-                image.</p>
-                <p>Storing paths and the physical time together
-                simplifies filename logic and ensures logging statements
-                stay informative.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb6-1">    index: <span class="bu">int</span></span>
+<p>Metadata for an input snapshot and its output image.</p>
+<p>Storing paths and the physical time together simplifies filename
+logic and ensures logging statements stay informative.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1">    index: <span class="bu">int</span></span>
 <span id="cb6-2">    time: <span class="bu">float</span></span>
 <span id="cb6-3">    source: <span class="bu">str</span></span>
 <span id="cb6-4">    target: <span class="bu">str</span></span>
@@ -562,12 +549,9 @@
 <span id="cb6-6"></span>
 <span id="cb6-7"><span class="at">@dataclass</span></span>
 <span id="cb6-8"><span class="kw">class</span> FieldData:</span></code></pre></div></div>
-                <p>Structured holder around the grids returned by
-                getData.</p>
-                <p>Includes strain-rate (D2) and velocity magnitude
-                fields.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb7-1">    R: np.ndarray</span>
+<p>Structured holder around the grids returned by getData.</p>
+<p>Includes strain-rate (D2) and velocity magnitude fields.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1">    R: np.ndarray</span>
 <span id="cb7-2">    Z: np.ndarray</span>
 <span id="cb7-3">    strain_rate: np.ndarray</span>
 <span id="cb7-4">    velocity: np.ndarray</span>
@@ -585,115 +569,95 @@
 <span id="cb7-16">PLOT_STYLE <span class="op">=</span> PlotStyle()</span>
 <span id="cb7-17"></span>
 <span id="cb7-18"></span>
-<span id="cb7-19"><span class="kw">def</span> log_status(message: <span class="bu">str</span>, <span class="op">*</span>, level: <span class="bu">str</span> <span class="op">=</span> <span class="st">&quot;INFO&quot;</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span></code></pre></div></div>
-                <p>timestamp = datetime.now().strftime(“%H:%M:%S”)
-                print(f”[{timestamp}] [{level}] {message}“,
-                flush=True)</p>
-                <p>def parse_arguments() -&gt; RuntimeConfig:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb8-1">    Returns:</span>
+<span id="cb7-19"><span class="kw">def</span> log_status(message: <span class="bu">str</span>, <span class="op">*</span>, level: <span class="bu">str</span> <span class="op">=</span> <span class="st">"INFO"</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span></code></pre></div></div>
+<p>timestamp = datetime.now().strftime(“%H:%M:%S”) print(f”[{timestamp}]
+[{level}] {message}“, flush=True)</p>
+<p>def parse_arguments() -&gt; RuntimeConfig:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1">    Returns:</span>
 <span id="cb8-2">        RuntimeConfig: Configuration <span class="bu">object</span> containing <span class="bu">all</span> parameters.</span></code></pre></div></div>
-                parser = argparse.ArgumentParser( description=“Generate
-                snapshot videos for bubble bursting simulations.” )
-                parser.add_argument(“–CPUs”, type=int, default=4,
-                help=“Number of CPUs to use”) parser.add_argument(
-                “–nGFS”, type=int, default=500, help=“Number of restart
-                files to process” ) parser.add_argument( “–GridsPerR”,
-                type=int, default=256, help=“Number of grids per R” )
-                parser.add_argument( “–ZMIN”, type=float, default=-4.0,
-                help=“Minimum Z value (default: -4.0)” )
-                parser.add_argument( “–ZMAX”, type=float, default=4.0,
-                help=“Maximum Z value (default: 4.0)” )
-                parser.add_argument( “–RMAX”, type=float, default=2.0,
-                help=“Maximum R value (default: 2.0)” )
-                parser.add_argument(“–tsnap”, type=float, default=0.01,
-                help=“Time snap interval”) parser.add_argument(
-                “–caseToProcess”, type=str,
-                default=“simulationCases/1000”, help=“Case to process”,
-                ) parser.add_argument( “–folderToSave”, type=str,
-                default=None, help=“Folder to save (default:
-                <case>
-                <p>/Video)” ) parser.add_argument( “–skip-video-encode”,
-                action=“store_true”, help=“Skip ffmpeg video encoding
-                after frame generation” ) parser.add_argument(
-                “–framerate”, type=int, default=90, help=“Input
-                framerate for ffmpeg (default: 90)” )
-                parser.add_argument( “–output-fps”, type=int,
-                default=30, help=“Output video framerate (default: 30)”
-                ) # Colorbar bounds parser.add_argument( “–d2-vmin”,
-                type=float, default=-2.0, help=“Min value for
-                strain-rate colorbar (default: -2.0)” )
-                parser.add_argument( “–d2-vmax”, type=float,
-                default=2.0, help=“Max value for strain-rate colorbar
-                (default: 2.0)” ) parser.add_argument( “–vel-vmin”,
-                type=float, default=0.0, help=“Min value for velocity
-                colorbar (default: 0.0)” ) parser.add_argument(
-                “–vel-vmax”, type=float, default=1.0, help=“Max value
-                for velocity colorbar (default: 1.0)” ) args =
-                parser.parse_args()</p>
-                <h1 id="default-output-directory">Default output
-                directory</h1>
-                <p>output_dir = args.folderToSave if args.folderToSave
-                else os.path.join(args.caseToProcess, “Video”)</p>
-                <p>return RuntimeConfig( cpus=args.CPUs,
-                n_snapshots=args.nGFS, grids_per_r=args.GridsPerR,
-                tsnap=args.tsnap, zmin=args.ZMIN, zmax=args.ZMAX,
-                rmax=args.RMAX, case_dir=args.caseToProcess,
-                output_dir=output_dir,
-                skip_video_encode=args.skip_video_encode,
-                framerate=args.framerate, output_fps=args.output_fps,
-                d2_vmin=args.d2_vmin, d2_vmax=args.d2_vmax,
-                vel_vmin=args.vel_vmin, vel_vmax=args.vel_vmax, )</p>
-                <p>def ensure_directory(path: str) -&gt; None:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb9-1">    <span class="cf">if</span> <span class="kw">not</span> os.path.isdir(path):</span>
+parser = argparse.ArgumentParser( description=“Generate snapshot videos
+for bubble bursting simulations.” ) parser.add_argument(“–CPUs”,
+type=int, default=4, help=“Number of CPUs to use”) parser.add_argument(
+“–nGFS”, type=int, default=500, help=“Number of restart files to
+process” ) parser.add_argument( “–GridsPerR”, type=int, default=256,
+help=“Number of grids per R” ) parser.add_argument( “–ZMIN”, type=float,
+default=-4.0, help=“Minimum Z value (default: -4.0)” )
+parser.add_argument( “–ZMAX”, type=float, default=4.0, help=“Maximum Z
+value (default: 4.0)” ) parser.add_argument( “–RMAX”, type=float,
+default=2.0, help=“Maximum R value (default: 2.0)” )
+parser.add_argument(“–tsnap”, type=float, default=0.01, help=“Time snap
+interval”) parser.add_argument( “–caseToProcess”, type=str,
+default=“simulationCases/1000”, help=“Case to process”, )
+parser.add_argument( “–folderToSave”, type=str, default=None,
+help=“Folder to save (default:
+
+<p>/Video)” ) parser.add_argument( “–skip-video-encode”,
+action=“store_true”, help=“Skip ffmpeg video encoding after frame
+generation” ) parser.add_argument( “–framerate”, type=int, default=90,
+help=“Input framerate for ffmpeg (default: 90)” ) parser.add_argument(
+“–output-fps”, type=int, default=30, help=“Output video framerate
+(default: 30)” ) # Colorbar bounds parser.add_argument( “–d2-vmin”,
+type=float, default=-2.0, help=“Min value for strain-rate colorbar
+(default: -2.0)” ) parser.add_argument( “–d2-vmax”, type=float,
+default=2.0, help=“Max value for strain-rate colorbar (default: 2.0)” )
+parser.add_argument( “–vel-vmin”, type=float, default=0.0, help=“Min
+value for velocity colorbar (default: 0.0)” ) parser.add_argument(
+“–vel-vmax”, type=float, default=1.0, help=“Max value for velocity
+colorbar (default: 1.0)” ) args = parser.parse_args()</p>
+<h1 id="default-output-directory">Default output directory</h1>
+<p>output_dir = args.folderToSave if args.folderToSave else
+os.path.join(args.caseToProcess, “Video”)</p>
+<p>return RuntimeConfig( cpus=args.CPUs, n_snapshots=args.nGFS,
+grids_per_r=args.GridsPerR, tsnap=args.tsnap, zmin=args.ZMIN,
+zmax=args.ZMAX, rmax=args.RMAX, case_dir=args.caseToProcess,
+output_dir=output_dir, skip_video_encode=args.skip_video_encode,
+framerate=args.framerate, output_fps=args.output_fps,
+d2_vmin=args.d2_vmin, d2_vmax=args.d2_vmax, vel_vmin=args.vel_vmin,
+vel_vmax=args.vel_vmax, )</p>
+<p>def ensure_directory(path: str) -&gt; None:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1">    <span class="cf">if</span> <span class="kw">not</span> os.path.isdir(path):</span>
 <span id="cb9-2">        os.makedirs(path, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb9-3"></span>
 <span id="cb9-4"></span>
 <span id="cb9-5"><span class="kw">def</span> run_helper(command: Sequence[<span class="bu">str</span>], cwd: Optional[<span class="bu">str</span>] <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> Sequence[<span class="bu">str</span>]:</span></code></pre></div></div>
-                <p>Run a helper executable and return its stderr as
-                decoded lines.</p>
-                <p>The compiled helpers deliberately emit their payload
-                to stderr, so stdout is ignored and we return the
-                informative stderr content.</p>
-                <p>Note: Basilisk executables have issues with very long
-                absolute paths, so we support running from a specific
-                working directory with relative paths.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb10-1">    process <span class="op">=</span> sp.Popen(command, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE, cwd<span class="op">=</span>cwd)</span>
+<p>Run a helper executable and return its stderr as decoded lines.</p>
+<p>The compiled helpers deliberately emit their payload to stderr, so
+stdout is ignored and we return the informative stderr content.</p>
+<p>Note: Basilisk executables have issues with very long absolute paths,
+so we support running from a specific working directory with relative
+paths.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1">    process <span class="op">=</span> sp.Popen(command, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE, cwd<span class="op">=</span>cwd)</span>
 <span id="cb10-2">    _, stderr <span class="op">=</span> process.communicate()</span>
 <span id="cb10-3">    <span class="cf">if</span> process.returncode <span class="op">!=</span> <span class="dv">0</span>:</span>
 <span id="cb10-4">        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(</span>
-<span id="cb10-5">            <span class="ss">f&quot;Command </span><span class="sc">{</span><span class="st">&#39; &#39;</span><span class="sc">.</span>join(command)<span class="sc">}</span><span class="ss"> failed with code </span><span class="sc">{</span>process<span class="sc">.</span>returncode<span class="sc">}</span><span class="ss">:</span><span class="ch">\n</span><span class="ss">&quot;</span></span>
-<span id="cb10-6">            <span class="ss">f&quot;</span><span class="sc">{</span>stderr<span class="sc">.</span>decode(<span class="st">&#39;utf-8&#39;</span>)<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb10-5">            <span class="ss">f"Command </span><span class="sc">{</span><span class="st">' '</span><span class="sc">.</span>join(command)<span class="sc">}</span><span class="ss"> failed with code </span><span class="sc">{</span>process<span class="sc">.</span>returncode<span class="sc">}</span><span class="ss">:</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb10-6">            <span class="ss">f"</span><span class="sc">{</span>stderr<span class="sc">.</span>decode(<span class="st">'utf-8'</span>)<span class="sc">}</span><span class="ss">"</span></span>
 <span id="cb10-7">        )</span>
-<span id="cb10-8">    <span class="cf">return</span> stderr.decode(<span class="st">&quot;utf-8&quot;</span>).split(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb10-8">    <span class="cf">return</span> stderr.decode(<span class="st">"utf-8"</span>).split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb10-9"></span>
 <span id="cb10-10"></span>
 <span id="cb10-11"><span class="kw">def</span> get_facets(filename: <span class="bu">str</span>, case_dir: <span class="bu">str</span>):</span></code></pre></div></div>
-                <p>Shells out to the compiled <code>getFacet</code>
-                executable, which extracts the volume-of-fluid (VOF)
-                interface as a sequence of line segments. Since the
-                simulation uses axisymmetric coordinates, only the r
-                &gt;= 0 half is computed. This function mirrors each
-                segment about r=0.</p>
-                <p>Args: filename: Relative path to snapshot file (e.g.,
-                ‘intermediate/snapshot-0.0100’) case_dir: Absolute path
-                to case directory (used as cwd)</p>
-                <p>Returns: list[tuple]: Sequence of line segments, each
-                as ((r1, z1), (r2, z2)).</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb11-1">    temp2 <span class="op">=</span> run_helper([HELPER_GETFACET, filename], cwd<span class="op">=</span>case_dir)</span>
+<p>Shells out to the compiled <code>getFacet</code> executable, which
+extracts the volume-of-fluid (VOF) interface as a sequence of line
+segments. Since the simulation uses axisymmetric coordinates, only the r
+&gt;= 0 half is computed. This function mirrors each segment about
+r=0.</p>
+<p>Args: filename: Relative path to snapshot file (e.g.,
+‘intermediate/snapshot-0.0100’) case_dir: Absolute path to case
+directory (used as cwd)</p>
+<p>Returns: list[tuple]: Sequence of line segments, each as ((r1, z1),
+(r2, z2)).</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1">    temp2 <span class="op">=</span> run_helper([HELPER_GETFACET, filename], cwd<span class="op">=</span>case_dir)</span>
 <span id="cb11-2">    segs <span class="op">=</span> []</span>
 <span id="cb11-3">    skip <span class="op">=</span> <span class="va">False</span></span>
 <span id="cb11-4">    <span class="cf">if</span> <span class="bu">len</span>(temp2) <span class="op">&gt;</span> <span class="fl">1e2</span>:</span>
 <span id="cb11-5">        <span class="cf">for</span> n1 <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(temp2)):</span>
-<span id="cb11-6">            temp3 <span class="op">=</span> temp2[n1].split(<span class="st">&quot; &quot;</span>)</span>
-<span id="cb11-7">            <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">&quot;&quot;</span>]:</span>
+<span id="cb11-6">            temp3 <span class="op">=</span> temp2[n1].split(<span class="st">" "</span>)</span>
+<span id="cb11-7">            <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">""</span>]:</span>
 <span id="cb11-8">                skip <span class="op">=</span> <span class="va">False</span></span>
 <span id="cb11-9">                <span class="cf">continue</span></span>
 <span id="cb11-10">            <span class="cf">if</span> <span class="kw">not</span> skip <span class="kw">and</span> n1 <span class="op">+</span> <span class="dv">1</span> <span class="op">&lt;</span> <span class="bu">len</span>(temp2):</span>
-<span id="cb11-11">                temp4 <span class="op">=</span> temp2[n1 <span class="op">+</span> <span class="dv">1</span>].split(<span class="st">&quot; &quot;</span>)</span>
+<span id="cb11-11">                temp4 <span class="op">=</span> temp2[n1 <span class="op">+</span> <span class="dv">1</span>].split(<span class="st">" "</span>)</span>
 <span id="cb11-12">                r1, z1 <span class="op">=</span> np.array([<span class="bu">float</span>(temp3[<span class="dv">1</span>]), <span class="bu">float</span>(temp3[<span class="dv">0</span>])])</span>
 <span id="cb11-13">                r2, z2 <span class="op">=</span> np.array([<span class="bu">float</span>(temp4[<span class="dv">1</span>]), <span class="bu">float</span>(temp4[<span class="dv">0</span>])])</span>
 <span id="cb11-14">                segs.append(((r1, z1), (r2, z2)))</span>
@@ -703,20 +667,16 @@
 <span id="cb11-18"></span>
 <span id="cb11-19"></span>
 <span id="cb11-20"><span class="kw">def</span> get_field(filename: <span class="bu">str</span>, case_dir: <span class="bu">str</span>, zmin: <span class="bu">float</span>, zmax: <span class="bu">float</span>, rmax: <span class="bu">float</span>, nr: <span class="bu">int</span>) <span class="op">-&gt;</span> FieldData:</span></code></pre></div></div>
-                <p>Shells out to the compiled <code>getData</code>
-                executable, which samples the strain-rate and velocity
-                fields on a structured grid.</p>
-                <p>Args: filename: Relative path to snapshot file (e.g.,
-                ‘intermediate/snapshot-0.0100’) case_dir: Absolute path
-                to case directory (used as cwd) zmin: Minimum axial
-                coordinate for sampling domain zmax: Maximum axial
-                coordinate for sampling domain rmax: Maximum radial
-                coordinate (positive branch only) nr: Number of grid
-                points in radial direction</p>
-                <p>Returns: FieldData: Structured container with
-                reshaped 2D arrays.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb12-1">    temp2 <span class="op">=</span> run_helper(</span>
+<p>Shells out to the compiled <code>getData</code> executable, which
+samples the strain-rate and velocity fields on a structured grid.</p>
+<p>Args: filename: Relative path to snapshot file (e.g.,
+‘intermediate/snapshot-0.0100’) case_dir: Absolute path to case
+directory (used as cwd) zmin: Minimum axial coordinate for sampling
+domain zmax: Maximum axial coordinate for sampling domain rmax: Maximum
+radial coordinate (positive branch only) nr: Number of grid points in
+radial direction</p>
+<p>Returns: FieldData: Structured container with reshaped 2D arrays.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1">    temp2 <span class="op">=</span> run_helper(</span>
 <span id="cb12-2">        [</span>
 <span id="cb12-3">            HELPER_GETDATA,</span>
 <span id="cb12-4">            filename,</span>
@@ -731,8 +691,8 @@
 <span id="cb12-13">    Rtemp, Ztemp, D2temp, veltemp <span class="op">=</span> [], [], [], []</span>
 <span id="cb12-14"></span>
 <span id="cb12-15">    <span class="cf">for</span> n1 <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(temp2)):</span>
-<span id="cb12-16">        temp3 <span class="op">=</span> temp2[n1].split(<span class="st">&quot; &quot;</span>)</span>
-<span id="cb12-17">        <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">&quot;&quot;</span>]:</span>
+<span id="cb12-16">        temp3 <span class="op">=</span> temp2[n1].split(<span class="st">" "</span>)</span>
+<span id="cb12-17">        <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">""</span>]:</span>
 <span id="cb12-18">            <span class="cf">continue</span></span>
 <span id="cb12-19">        Ztemp.append(<span class="bu">float</span>(temp3[<span class="dv">0</span>]))</span>
 <span id="cb12-20">        Rtemp.append(<span class="bu">float</span>(temp3[<span class="dv">1</span>]))</span>
@@ -745,7 +705,7 @@
 <span id="cb12-27">    vel <span class="op">=</span> np.asarray(veltemp)</span>
 <span id="cb12-28">    nz <span class="op">=</span> <span class="bu">int</span>(<span class="bu">len</span>(Z) <span class="op">/</span> nr)</span>
 <span id="cb12-29"></span>
-<span id="cb12-30">    log_status(<span class="ss">f&quot;</span><span class="sc">{</span>os<span class="sc">.</span>path<span class="sc">.</span>basename(filename)<span class="sc">}</span><span class="ss">: nz = </span><span class="sc">{</span>nz<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb12-30">    log_status(<span class="ss">f"</span><span class="sc">{</span>os<span class="sc">.</span>path<span class="sc">.</span>basename(filename)<span class="sc">}</span><span class="ss">: nz = </span><span class="sc">{</span>nz<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb12-31"></span>
 <span id="cb12-32">    R.resize((nz, nr))</span>
 <span id="cb12-33">    Z.resize((nz, nr))</span>
@@ -756,185 +716,149 @@
 <span id="cb12-38"></span>
 <span id="cb12-39"></span>
 <span id="cb12-40"><span class="kw">def</span> build_snapshot_info(index: <span class="bu">int</span>, config: RuntimeConfig) <span class="op">-&gt;</span> SnapshotInfo:</span></code></pre></div></div>
-                <p>time = config.tsnap * index source =
-                os.path.join(config.case_dir, “intermediate”,
-                f”snapshot-{time:.4f}“) target =
-                os.path.join(config.output_dir, f”{int(time *
-                1000):08d}.png”) return SnapshotInfo(index=index,
-                time=time, source=source, target=target)</p>
-                <p>def draw_domain_outline(ax, bounds: DomainBounds,
-                style: PlotStyle) -&gt; None:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb13-1">    ax.plot(</span>
+<p>time = config.tsnap * index source = os.path.join(config.case_dir,
+“intermediate”, f”snapshot-{time:.4f}“) target =
+os.path.join(config.output_dir, f”{int(time * 1000):08d}.png”) return
+SnapshotInfo(index=index, time=time, source=source, target=target)</p>
+<p>def draw_domain_outline(ax, bounds: DomainBounds, style: PlotStyle)
+-&gt; None:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1">    ax.plot(</span>
 <span id="cb13-2">        [<span class="dv">0</span>, <span class="dv">0</span>],</span>
 <span id="cb13-3">        [bounds.zmin, bounds.zmax],</span>
-<span id="cb13-4">        <span class="st">&quot;-.&quot;</span>,</span>
+<span id="cb13-4">        <span class="st">"-."</span>,</span>
 <span id="cb13-5">        color<span class="op">=</span>style.zero_axis_color,</span>
 <span id="cb13-6">        linewidth<span class="op">=</span>style.line_width,</span>
 <span id="cb13-7">    )</span>
 <span id="cb13-8">    ax.plot(</span>
 <span id="cb13-9">        [bounds.rmin, bounds.rmin],</span>
 <span id="cb13-10">        [bounds.zmin, bounds.zmax],</span>
-<span id="cb13-11">        <span class="st">&quot;-&quot;</span>,</span>
+<span id="cb13-11">        <span class="st">"-"</span>,</span>
 <span id="cb13-12">        color<span class="op">=</span>style.axis_color,</span>
 <span id="cb13-13">        linewidth<span class="op">=</span>style.line_width,</span>
 <span id="cb13-14">    )</span>
 <span id="cb13-15">    ax.plot(</span>
 <span id="cb13-16">        [bounds.rmin, bounds.rmax],</span>
 <span id="cb13-17">        [bounds.zmin, bounds.zmin],</span>
-<span id="cb13-18">        <span class="st">&quot;-&quot;</span>,</span>
+<span id="cb13-18">        <span class="st">"-"</span>,</span>
 <span id="cb13-19">        color<span class="op">=</span>style.axis_color,</span>
 <span id="cb13-20">        linewidth<span class="op">=</span>style.line_width,</span>
 <span id="cb13-21">    )</span>
 <span id="cb13-22">    ax.plot(</span>
 <span id="cb13-23">        [bounds.rmin, bounds.rmax],</span>
 <span id="cb13-24">        [bounds.zmax, bounds.zmax],</span>
-<span id="cb13-25">        <span class="st">&quot;-&quot;</span>,</span>
+<span id="cb13-25">        <span class="st">"-"</span>,</span>
 <span id="cb13-26">        color<span class="op">=</span>style.axis_color,</span>
 <span id="cb13-27">        linewidth<span class="op">=</span>style.line_width,</span>
 <span id="cb13-28">    )</span>
 <span id="cb13-29">    ax.plot(</span>
 <span id="cb13-30">        [bounds.rmax, bounds.rmax],</span>
 <span id="cb13-31">        [bounds.zmin, bounds.zmax],</span>
-<span id="cb13-32">        <span class="st">&quot;-&quot;</span>,</span>
+<span id="cb13-32">        <span class="st">"-"</span>,</span>
 <span id="cb13-33">        color<span class="op">=</span>style.axis_color,</span>
 <span id="cb13-34">        linewidth<span class="op">=</span>style.line_width,</span>
 <span id="cb13-35">    )</span>
 <span id="cb13-36"></span>
 <span id="cb13-37"></span>
 <span id="cb13-38"><span class="kw">def</span> add_colorbar(fig, ax, mappable, <span class="op">*</span>, align: <span class="bu">str</span>, label: <span class="bu">str</span>, style: PlotStyle):</span></code></pre></div></div>
-                <p>l, b, w, h = ax.get_position().bounds if align ==
-                “left”: position = [l - style.left_colorbar_offset, b,
-                style.colorbar_width, h] else: position = [l + w +
-                style.right_colorbar_offset, b, style.colorbar_width, h]
-                cb_ax = fig.add_axes(position) colorbar =
-                plt.colorbar(mappable, cax=cb_ax,
-                orientation=“vertical”) colorbar.set_label(label,
-                fontsize=style.tick_label_size, labelpad=5)
-                colorbar.ax.tick_params(labelsize=style.tick_label_size)
-                colorbar.ax.yaxis.set_major_formatter(StrMethodFormatter(“{x:,.2f}”))
-                if align == “left”:
-                colorbar.ax.yaxis.set_ticks_position(“left”)
-                colorbar.ax.yaxis.set_label_position(“left”) return
-                colorbar</p>
-                <p>def plot_snapshot( field_data: FieldData, facets,
-                bounds: DomainBounds, snapshot: SnapshotInfo, config:
-                RuntimeConfig, style: PlotStyle, ) -&gt; None:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb14-1">    Render <span class="kw">and</span> persist a single snapshot figure.</span>
+<p>l, b, w, h = ax.get_position().bounds if align == “left”: position =
+[l - style.left_colorbar_offset, b, style.colorbar_width, h] else:
+position = [l + w + style.right_colorbar_offset, b,
+style.colorbar_width, h] cb_ax = fig.add_axes(position) colorbar =
+plt.colorbar(mappable, cax=cb_ax, orientation=“vertical”)
+colorbar.set_label(label, fontsize=style.tick_label_size, labelpad=5)
+colorbar.ax.tick_params(labelsize=style.tick_label_size)
+colorbar.ax.yaxis.set_major_formatter(StrMethodFormatter(“{x:,.2f}”)) if
+align == “left”: colorbar.ax.yaxis.set_ticks_position(“left”)
+colorbar.ax.yaxis.set_label_position(“left”) return colorbar</p>
+<p>def plot_snapshot( field_data: FieldData, facets, bounds:
+DomainBounds, snapshot: SnapshotInfo, config: RuntimeConfig, style:
+PlotStyle, ) -&gt; None:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1">    Render <span class="kw">and</span> persist a single snapshot figure.</span>
 <span id="cb14-2"></span>
 <span id="cb14-3">    Visualization:</span>
 <span id="cb14-4">    <span class="op">-</span> Left side: log10(D:D) strain<span class="op">-</span>rate field</span>
 <span id="cb14-5">    <span class="op">-</span> Right side: velocity magnitude</span></code></pre></div></div>
-                <p>fig, ax = plt.subplots()
-                fig.set_size_inches(*style.figure_size)</p>
-                <p>draw_domain_outline(ax, bounds, style) line_segments
-                = LineCollection( facets, linewidths=4,
-                colors=style.interface_color, linestyle=“solid” )
-                ax.add_collection(line_segments)</p>
-                <p>rminp, rmaxp = field_data.radial_extent zminp, zmaxp
-                = field_data.axial_extent</p>
-                <h1 id="left-strain-rate-field-dd">Left: Strain-rate
-                field (D:D)</h1>
-                <p>cntrl1 = ax.imshow( field_data.strain_rate,
-                cmap=“hot_r”, interpolation=“Bilinear”, origin=“lower”,
-                extent=[-rminp, -rmaxp, zminp, zmaxp],
-                vmax=config.d2_vmax, vmin=config.d2_vmin, )</p>
-                <h1 id="right-velocity-magnitude">Right: Velocity
-                magnitude</h1>
-                <p>cntrl2 = ax.imshow( field_data.velocity,
-                interpolation=“Bilinear”, cmap=“Purples”,
-                origin=“lower”, extent=[rminp, rmaxp, zminp, zmaxp],
-                vmax=config.vel_vmax, vmin=config.vel_vmin, )</p>
-                <p>ax.set_aspect(“equal”) ax.set_xlim(bounds.rmin,
-                bounds.rmax) ax.set_ylim(bounds.zmin, bounds.zmax)
-                ax.set_title(f”<span
-                class="math inline">\(t/\\tau_0\)</span> =
-                {snapshot.time:4.3f}“, fontsize=style.tick_label_size)
-                ax.axis(”off”)</p>
-                <p>add_colorbar( fig, ax, cntrl1, align=“left”,
-                label=r”<span
-                class="math inline">\(\log_{10}\left(\boldsymbol{\mathcal{D}:\mathcal{D}}\right)\)</span>“,
-                style=style, ) add_colorbar( fig, ax, cntrl2,
-                align=”right”, label=r”<span
-                class="math inline">\(\|\boldsymbol{u}\|\)</span>“,
-                style=style, )</p>
-                <p>plt.savefig(snapshot.target, bbox_inches=“tight”)
-                plt.close(fig)</p>
-                <p>def process_timestep(index: int, config:
-                RuntimeConfig, style: PlotStyle) -&gt; None:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb15-1">    Worker executed <span class="cf">for</span> every timestep index.</span>
+<p>fig, ax = plt.subplots() fig.set_size_inches(*style.figure_size)</p>
+<p>draw_domain_outline(ax, bounds, style) line_segments =
+LineCollection( facets, linewidths=4, colors=style.interface_color,
+linestyle=“solid” ) ax.add_collection(line_segments)</p>
+<p>rminp, rmaxp = field_data.radial_extent zminp, zmaxp =
+field_data.axial_extent</p>
+<h1 id="left-strain-rate-field-dd">Left: Strain-rate field (D:D)</h1>
+<p>cntrl1 = ax.imshow( field_data.strain_rate, cmap=“hot_r”,
+interpolation=“Bilinear”, origin=“lower”, extent=[-rminp, -rmaxp, zminp,
+zmaxp], vmax=config.d2_vmax, vmin=config.d2_vmin, )</p>
+<h1 id="right-velocity-magnitude">Right: Velocity magnitude</h1>
+<p>cntrl2 = ax.imshow( field_data.velocity, interpolation=“Bilinear”,
+cmap=“Purples”, origin=“lower”, extent=[rminp, rmaxp, zminp, zmaxp],
+vmax=config.vel_vmax, vmin=config.vel_vmin, )</p>
+<p>ax.set_aspect(“equal”) ax.set_xlim(bounds.rmin, bounds.rmax)
+ax.set_ylim(bounds.zmin, bounds.zmax) ax.set_title(f”<span class="math inline">\(t/\\tau_0\)</span> = {snapshot.time:4.3f}“,
+fontsize=style.tick_label_size) ax.axis(”off”)</p>
+<p>add_colorbar( fig, ax, cntrl1, align=“left”, label=r”<span class="math inline">\(\log_{10}\left(\boldsymbol{\mathcal{D}:\mathcal{D}}\right)\)</span>“,
+style=style, ) add_colorbar( fig, ax, cntrl2, align=”right”,
+label=r”<span class="math inline">\(\|\boldsymbol{u}\|\)</span>“,
+style=style, )</p>
+<p>plt.savefig(snapshot.target, bbox_inches=“tight”) plt.close(fig)</p>
+<p>def process_timestep(index: int, config: RuntimeConfig, style:
+PlotStyle) -&gt; None:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1">    Worker executed <span class="cf">for</span> every timestep index.</span>
 <span id="cb15-2"></span>
 <span id="cb15-3">    Performs availability checks, loads helper outputs, <span class="kw">and</span> calls plot_snapshot.</span></code></pre></div></div>
-                <p>snapshot = build_snapshot_info(index, config) if not
-                os.path.exists(snapshot.source): log_status(f”Missing:
-                {os.path.basename(snapshot.source)}“, level=”WARN”)
-                return if os.path.exists(snapshot.target):
-                log_status(f”Exists, skipping:
-                {os.path.basename(snapshot.target)}“) return</p>
-                <h1
-                id="show-relative-path-casenointermediatefilename">Show
-                relative path: CaseNo/intermediate/filename</h1>
-                <p>src_parts = snapshot.source.split(os.sep) src_rel =
-                os.sep.join(src_parts[-3:]) if len(src_parts) &gt;= 3
-                else snapshot.source log_status(f”Processing
-                {src_rel}“)</p>
-                <h1
-                id="relative-path-for-basilisk-helpers-they-crash-with-very-long-absolute-paths">Relative
-                path for Basilisk helpers (they crash with very long
-                absolute paths)</h1>
-                <p>rel_snapshot = os.path.join(“intermediate”,
-                f”snapshot-{snapshot.time:.4f}“) case_dir =
-                os.path.abspath(config.case_dir)</p>
-                <p>try: facets = get_facets(rel_snapshot, case_dir) nr =
-                int(config.grids_per_r * config.rmax) field_data =
-                get_field( rel_snapshot, case_dir, config.zmin,
-                config.zmax, config.rmax, nr ) plot_snapshot(field_data,
-                facets, config.bounds, snapshot, config, style)</p>
-                <h1 id="show-relative-path-casenovideofilename">Show
-                relative path: CaseNo/Video/filename</h1>
-                <p>tgt_parts = snapshot.target.split(os.sep) tgt_rel =
-                os.sep.join(tgt_parts[-3:]) if len(tgt_parts) &gt;= 3
-                else snapshot.target log_status(f”Saved: {tgt_rel}“)</p>
-                <p>except Exception as err: log_status( f”Error at
-                {src_rel} (t={snapshot.time:.4f}): {err}“, level=”ERROR”
-                ) raise</p>
-                <p>def encode_video(config: RuntimeConfig) -&gt;
-                None:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb16-1">    Run ffmpeg to stitch PNG frames into an MP4 video.</span>
+<p>snapshot = build_snapshot_info(index, config) if not
+os.path.exists(snapshot.source): log_status(f”Missing:
+{os.path.basename(snapshot.source)}“, level=”WARN”) return if
+os.path.exists(snapshot.target): log_status(f”Exists, skipping:
+{os.path.basename(snapshot.target)}“) return</p>
+<h1 id="show-relative-path-casenointermediatefilename">Show relative
+path: CaseNo/intermediate/filename</h1>
+<p>src_parts = snapshot.source.split(os.sep) src_rel =
+os.sep.join(src_parts[-3:]) if len(src_parts) &gt;= 3 else
+snapshot.source log_status(f”Processing {src_rel}“)</p>
+<h1 id="relative-path-for-basilisk-helpers-they-crash-with-very-long-absolute-paths">Relative
+path for Basilisk helpers (they crash with very long absolute
+paths)</h1>
+<p>rel_snapshot = os.path.join(“intermediate”,
+f”snapshot-{snapshot.time:.4f}“) case_dir =
+os.path.abspath(config.case_dir)</p>
+<p>try: facets = get_facets(rel_snapshot, case_dir) nr =
+int(config.grids_per_r * config.rmax) field_data = get_field(
+rel_snapshot, case_dir, config.zmin, config.zmax, config.rmax, nr )
+plot_snapshot(field_data, facets, config.bounds, snapshot, config,
+style)</p>
+<h1 id="show-relative-path-casenovideofilename">Show relative path:
+CaseNo/Video/filename</h1>
+<p>tgt_parts = snapshot.target.split(os.sep) tgt_rel =
+os.sep.join(tgt_parts[-3:]) if len(tgt_parts) &gt;= 3 else
+snapshot.target log_status(f”Saved: {tgt_rel}“)</p>
+<p>except Exception as err: log_status( f”Error at {src_rel}
+(t={snapshot.time:.4f}): {err}“, level=”ERROR” ) raise</p>
+<p>def encode_video(config: RuntimeConfig) -&gt; None:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1">    Run ffmpeg to stitch PNG frames into an MP4 video.</span>
 <span id="cb16-2"></span>
 <span id="cb16-3">    The output video <span class="kw">is</span> saved <span class="kw">in</span> the case directory <span class="cf">with</span> the case number</span>
 <span id="cb16-4">    <span class="im">as</span> filename (e.g., simulationCases<span class="op">/</span><span class="dv">1000</span><span class="op">/</span><span class="fl">1000.</span><span class="er">mp4</span>).</span></code></pre></div></div>
-                <h1 id="extract-case-number-from-path">Extract case
-                number from path</h1>
-                <p>case_no = os.path.basename(config.case_dir)</p>
-                <h1 id="output-path-.mp4">Output path:
-                <case_dir>/<case_no>.mp4</h1>
-                <p>output_path = os.path.join(config.case_dir,
-                f”{case_no}.mp4”) input_pattern =
-                os.path.join(config.output_dir, “*.png”)</p>
-                <p>cmd = [ “ffmpeg”, “-y”, “-framerate”,
-                str(config.framerate), “-pattern_type”, “glob”, “-i”,
-                input_pattern, “-vf”,
-                “pad=ceil(iw/2)<em>2:ceil(ih/2)</em>2”, “-c:v”,
-                “libx264”, “-r”, str(config.output_fps), “-pix_fmt”,
-                “yuv420p”, output_path]</p>
-                <p>log_status(f”Encoding video: {output_path}“) result =
-                sp.run(cmd, capture_output=True, text=True) if
-                result.returncode != 0: log_status(f”ffmpeg error:
-                {result.stderr}“, level=”ERROR”) raise
-                RuntimeError(f”ffmpeg failed with code
-                {result.returncode}“) log_status(f”Video saved:
-                {output_path}“)</p>
-                <p>def main():</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb17-1">    config <span class="op">=</span> parse_arguments()</span>
+<h1 id="extract-case-number-from-path">Extract case number from
+path</h1>
+<p>case_no = os.path.basename(config.case_dir)</p>
+<h1 id="output-path-.mp4">Output path: /.mp4</h1>
+<p>output_path = os.path.join(config.case_dir, f”{case_no}.mp4”)
+input_pattern = os.path.join(config.output_dir, “*.png”)</p>
+<p>cmd = [ “ffmpeg”, “-y”, “-framerate”, str(config.framerate),
+“-pattern_type”, “glob”, “-i”, input_pattern, “-vf”,
+“pad=ceil(iw/2)<em>2:ceil(ih/2)</em>2”, “-c:v”, “libx264”, “-r”,
+str(config.output_fps), “-pix_fmt”, “yuv420p”, output_path]</p>
+<p>log_status(f”Encoding video: {output_path}“) result = sp.run(cmd,
+capture_output=True, text=True) if result.returncode != 0:
+log_status(f”ffmpeg error: {result.stderr}“, level=”ERROR”) raise
+RuntimeError(f”ffmpeg failed with code {result.returncode}“)
+log_status(f”Video saved: {output_path}“)</p>
+<p>def main():</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1">    config <span class="op">=</span> parse_arguments()</span>
 <span id="cb17-2">    ensure_directory(config.output_dir)</span>
 <span id="cb17-3"></span>
-<span id="cb17-4">    log_status(<span class="ss">f&quot;Processing case: </span><span class="sc">{</span>config<span class="sc">.</span>case_dir<span class="sc">}</span><span class="ss">&quot;</span>)</span>
-<span id="cb17-5">    log_status(<span class="ss">f&quot;Domain: R=[</span><span class="sc">{</span>config<span class="sc">.</span>rmin<span class="sc">:.2f}</span><span class="ss">,</span><span class="sc">{</span>config<span class="sc">.</span>rmax<span class="sc">:.2f}</span><span class="ss">], Z=[</span><span class="sc">{</span>config<span class="sc">.</span>zmin<span class="sc">:.2f}</span><span class="ss">,</span><span class="sc">{</span>config<span class="sc">.</span>zmax<span class="sc">:.2f}</span><span class="ss">]&quot;</span>)</span>
+<span id="cb17-4">    log_status(<span class="ss">f"Processing case: </span><span class="sc">{</span>config<span class="sc">.</span>case_dir<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-5">    log_status(<span class="ss">f"Domain: R=[</span><span class="sc">{</span>config<span class="sc">.</span>rmin<span class="sc">:.2f}</span><span class="ss">,</span><span class="sc">{</span>config<span class="sc">.</span>rmax<span class="sc">:.2f}</span><span class="ss">], Z=[</span><span class="sc">{</span>config<span class="sc">.</span>zmin<span class="sc">:.2f}</span><span class="ss">,</span><span class="sc">{</span>config<span class="sc">.</span>zmax<span class="sc">:.2f}</span><span class="ss">]"</span>)</span>
 <span id="cb17-6"></span>
 <span id="cb17-7">    <span class="cf">with</span> mp.Pool(processes<span class="op">=</span>config.cpus) <span class="im">as</span> pool:</span>
 <span id="cb17-8">        worker <span class="op">=</span> partial(process_timestep, config<span class="op">=</span>config, style<span class="op">=</span>PLOT_STYLE)</span>
@@ -945,8 +869,9 @@
 <span id="cb17-13">        encode_video(config)</span>
 <span id="cb17-14"></span>
 <span id="cb17-15"></span>
-<span id="cb17-16"><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb17-16"><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
 <span id="cb17-17">    main()</span></code></pre></div></div>
+
             </div>
         </main>
 

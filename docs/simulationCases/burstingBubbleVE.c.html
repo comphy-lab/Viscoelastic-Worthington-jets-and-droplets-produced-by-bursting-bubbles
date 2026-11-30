@@ -13,7 +13,7 @@
       // Handle localStorage access errors (private browsing, cookies disabled)
       console.warn('Unable to access localStorage:', storageError);
     }
-
+    
     let prefersDark = false;
     try {
       prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,7 +21,7 @@
       // Handle matchMedia access errors (unsupported browsers)
       console.warn('Unable to check media query:', mediaError);
     }
-
+    
     const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     // Add theme class for CSS targeting
@@ -55,20 +55,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -78,13 +78,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -92,7 +92,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -101,36 +101,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -143,7 +143,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -152,12 +152,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -167,8 +167,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
-  <title>simulationCases/burstingBubbleVE.c | Viscoelastic Worthington Jets & Droplets Produced by Bursting Bubbles</title>
-
+  <title>simulationCases/burstingBubbleVE.c | Viscoelastic Worthington Jets &amp; Droplets Produced by Bursting Bubbles</title>
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -178,19 +178,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -201,7 +201,7 @@
   <meta name="description" content="This simulation models the dynamics of bursting bubbles in viscoelastic media using the Basilisk framework. It particularly focuses on the formation of Worth...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="attempts, axi.h, burstingbubbleve, distance.h, log-conform-viscoelastic-scalar-2d.h, log-conform-viscoelastic.h, method, navier-stokes/conserving.h, tension.h, two-phaseve.h">
+  <meta name="keywords" content="attempts, axi.h, burstingbubbleve, distance.h, log-conform-viscoelastic-scalar-2d.h, log-conform-viscoelastic.h, navier-stokes/centered.h, navier-stokes/conserving.h, tension.h, two-phaseve.h">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
@@ -250,7 +250,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -258,21 +258,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -299,11 +299,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -324,7 +324,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles";</script>
@@ -410,347 +411,356 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">simulationCases/burstingBubbleVE.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles/raw/main/simulationCases/burstingBubbleVE.c" class="raw-file-button" target="_blank">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
+                
+                <h1 id="burstingbubbleve.c">burstingBubbleVE.c</h1>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="co">/**</span></span>
+<span id="cb1-2"><span class="co"># Bursting Bubbles in Viscoelastic Media Simulation</span></span>
+<span id="cb1-3"></span>
+<span id="cb1-4"><span class="co">This simulation models the dynamics of bursting bubbles in viscoelastic media</span></span>
+<span id="cb1-5"><span class="co">using the Basilisk framework. It particularly focuses on the formation of </span></span>
+<span id="cb1-6"><span class="co">Worthington jets and droplets that emerge during the bursting process.</span></span>
+<span id="cb1-7"></span>
+<span id="cb1-8"><span class="co">## Physics Overview</span></span>
+<span id="cb1-9"></span>
+<span id="cb1-10"><span class="co">The simulation implements a two-phase flow model with viscoelastic properties,</span></span>
+<span id="cb1-11"><span class="co">utilizing the log-conformation approach for numerical stability. This approach</span></span>
+<span id="cb1-12"><span class="co">preserves the positive-definiteness of the conformation tensor, which is </span></span>
+<span id="cb1-13"><span class="co">crucial for stable simulations of viscoelastic fluids at high Deborah numbers.</span></span>
+<span id="cb1-14"></span>
+<span id="cb1-15"><span class="co">For theoretical details, see: V. Sanjay, Zenodo, DOI: 10.5281/zenodo.14210635 (2024)</span></span>
+<span id="cb1-16"></span>
+<span id="cb1-17"><span class="co">## Usage</span></span></code></pre></div></div>
+<p>./program maxLevel De Ec Oh Bond tmax</p>
+<div class="code-block-container"><pre><code>
+Where:
+- `maxLevel`: Maximum refinement level for adaptive mesh
+- `De`: Deborah number (ratio of relaxation time to flow time)
+- `Ec`: Elasto-capillary number (ratio of elastic to surface tension forces)
+- `Oh`: Ohnesorge number (ratio of viscous to inertial-capillary forces)
+- `Bond`: Bond number (ratio of gravitational to surface tension forces)
+- `tmax`: Maximum simulation time
 
-                <h1
-                id="bursting-bubbles-in-viscoelastic-media-simulation">Bursting
-                Bubbles in Viscoelastic Media Simulation</h1>
-                <p>This simulation models the dynamics of bursting
-                bubbles in viscoelastic media using the Basilisk
-                framework. It particularly focuses on the formation of
-                Worthington jets and droplets that emerge during the
-                bursting process.</p>
-                <h2 id="physics-overview">Physics Overview</h2>
-                <p>The simulation implements a two-phase flow model with
-                viscoelastic properties, utilizing the log-conformation
-                approach for numerical stability. This approach
-                preserves the positive-definiteness of the conformation
-                tensor, which is crucial for stable simulations of
-                viscoelastic fluids at high Deborah numbers.</p>
-                <p>For theoretical details, see: V. Sanjay, Zenodo, DOI:
-                10.5281/zenodo.14210635 (2024)</p>
-                <h2 id="usage">Usage</h2>
-                <div class="code-block-container"><pre><code>./program maxLevel De Ec Oh Bond tmax</code></pre></div>
-                <p>Where: - <code>maxLevel</code>: Maximum refinement
-                level for adaptive mesh - <code>De</code>: Deborah
-                number (ratio of relaxation time to flow time) -
-                <code>Ec</code>: Elasto-capillary number (ratio of
-                elastic to surface tension forces) - <code>Oh</code>:
-                Ohnesorge number (ratio of viscous to inertial-capillary
-                forces) - <code>Bond</code>: Bond number (ratio of
-                gravitational to surface tension forces) -
-                <code>tmax</code>: Maximum simulation time</p>
-                <p><span class="citation" data-cites="file">@file</span>
-                burstingBubbleVE.c <span class="citation"
-                data-cites="author">@author</span> Vatsal Sanjay and
-                Ayush Dixit <span class="citation"
-                data-cites="version">@version</span> 1.0 <span
-                class="citation" data-cites="date">@date</span> Nov 23,
-                2024 - Work used in the paper: DOI:
-                10.1017/jfm.2025.237</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="pp">#include </span><a href="http://basilisk.fr/src/axi.h" title="Link to Basilisk source for axi.h"><span class="im">"axi.h"</span></a></span>
-<span id="cb2-2"><span class="pp">#include </span><a href="http://basilisk.fr/src/navier-stokes/centered.h" title="Link to Basilisk source for navier-stokes/centered.h"><span class="im">"navier-stokes/centered.h"</span></a></span>
-<span id="cb2-3"></span>
-<span id="cb2-4"><span class="co">// Uncomment to use the scalar version of the viscoelastic code</span></span>
-<span id="cb2-5"><span class="co">// #define _SCALAR</span></span>
-<span id="cb2-6"></span>
-<span id="cb2-7"><span class="pp">#if !_SCALAR</span></span>
-<span id="cb2-8"><span class="pp">#include </span><a href="../src-local/log-conform-viscoelastic.h.html" title="Link to local documentation for log-conform-viscoelastic.h"><span class="im">"log-conform-viscoelastic.h"</span></a></span>
-<span id="cb2-9"><span class="pp">#else</span></span>
-<span id="cb2-10"><span class="pp">#include </span><a href="../src-local/log-conform-viscoelastic-scalar-2D.h.html" title="Link to local documentation for log-conform-viscoelastic-scalar-2D.h"><span class="im">"log-conform-viscoelastic-scalar-2D.h"</span></a></span>
-<span id="cb2-11"><span class="pp">#endif</span></span></code></pre></div></div>
-                <h2 id="simulation-parameters">Simulation
-                Parameters</h2>
-                <ul>
-                <li><code>FILTERED</code>: Enable density and viscosity
-                jump smoothing</li>
-                <li><code>tsnap</code>: Time interval between snapshots
-                (default: 1e-2)</li>
-                <li><code>fErr</code>: Error tolerance for volume
-                fraction (1e-3)</li>
-                <li><code>KErr</code>: Error tolerance for curvature
-                calculation (1e-6)</li>
-                <li><code>VelErr</code>: Error tolerance for velocity
-                field (1e-3)</li>
-                <li><code>AErr</code>: Error tolerance for conformation
-                tensor (1e-3)</li>
-                <li><code>Ldomain</code>: Domain size in characteristic
-                lengths (8)</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="pp">#define FILTERED </span><span class="co">// Smear density and viscosity jumps</span></span>
-<span id="cb3-2"><span class="pp">#include </span><a href="../src-local/two-phaseVE.h.html" title="Link to local documentation for two-phaseVE.h"><span class="im">"two-phaseVE.h"</span></a></span>
-<span id="cb3-3"><span class="pp">#include </span><a href="http://basilisk.fr/src/navier-stokes/conserving.h" title="Link to Basilisk source for navier-stokes/conserving.h"><span class="im">"navier-stokes/conserving.h"</span></a></span>
-<span id="cb3-4"><span class="pp">#include </span><a href="http://basilisk.fr/src/tension.h" title="Link to Basilisk source for tension.h"><span class="im">"tension.h"</span></a></span>
-<span id="cb3-5"></span>
-<span id="cb3-6"><span class="pp">#if !_MPI</span></span>
-<span id="cb3-7"><span class="pp">#include </span><a href="http://basilisk.fr/src/distance.h" title="Link to Basilisk source for distance.h"><span class="im">"distance.h"</span></a></span>
-<span id="cb3-8"><span class="pp">#endif</span></span>
-<span id="cb3-9"></span>
-<span id="cb3-10"><span class="pp">#define tsnap </span><span class="op">(</span><span class="fl">1e-2</span><span class="op">)</span><span class="pp"> </span><span class="co">// 0.001 only for some cases.</span></span>
-<span id="cb3-11"></span>
-<span id="cb3-12"><span class="co">// Error tolerances</span></span>
-<span id="cb3-13"><span class="pp">#define fErr </span><span class="op">(</span><span class="fl">1e-3</span><span class="op">)</span><span class="pp">  </span><span class="co">// Error tolerance in f1 VOF</span></span>
-<span id="cb3-14"><span class="pp">#define KErr </span><span class="op">(</span><span class="fl">1e-6</span><span class="op">)</span><span class="pp">  </span><span class="co">// Error tolerance in VoF curvature calculated using height function method</span></span>
-<span id="cb3-15"><span class="pp">#define VelErr </span><span class="op">(</span><span class="fl">1e-3</span><span class="op">)</span><span class="pp"> </span><span class="co">// Error tolerances in velocity - Use 1e-2 for low Oh and 1e-3 to 5e-3 for high Oh/moderate to high J</span></span>
-<span id="cb3-16"><span class="pp">#define AErr </span><span class="op">(</span><span class="fl">1e-3</span><span class="op">)</span><span class="pp">   </span><span class="co">// Error tolerances in conformation inside the liquid</span></span>
-<span id="cb3-17"></span>
-<span id="cb3-18"><span class="co">// Domain size</span></span>
-<span id="cb3-19"><span class="pp">#define Ldomain </span><span class="dv">8</span><span class="pp"></span><span class="dv">79</span><span class="pp"></span></span>
-<span id="cb3-20"></span>
-<span id="cb3-21"><span class="co">// Boundary conditions - outflow on the right boundary</span></span>
-<span id="cb3-22">u<span class="op">.</span>n<span class="op">[</span>right<span class="op">]</span> <span class="op">=</span> neumann<span class="op">(</span><span class="fl">0.</span><span class="op">);</span></span>
-<span id="cb3-23">p<span class="op">[</span>right<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.</span><span class="op">);</span></span>
-<span id="cb3-24"></span>
-<span id="cb3-25"><span class="dt">int</span> MAXlevel<span class="op">;</span></span>
-<span id="cb3-26"><span class="co">// Physical parameters:</span></span>
-<span id="cb3-27"><span class="co">// Oh -&gt; Solvent Ohnesorge number</span></span>
-<span id="cb3-28"><span class="co">// Oha -&gt; air Ohnesorge number</span></span>
-<span id="cb3-29"><span class="co">// De -&gt; Deborah number</span></span>
-<span id="cb3-30"><span class="co">// Ec -&gt; Elasto-capillary number</span></span>
-<span id="cb3-31"><span class="dt">double</span> Oh<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">,</span> Bond<span class="op">,</span> tmax<span class="op">;</span></span>
-<span id="cb3-32"><span class="dt">char</span> nameOut<span class="op">[</span><span class="dv">80</span><span class="op">],</span> dumpFile<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span></code></pre></div></div>
-                <h2 id="main-function">Main Function</h2>
-                <p>Initializes the simulation parameters and sets up the
-                domain.</p>
-                <ul>
-                <li>Uses command line arguments to set simulation
-                parameters</li>
-                <li>Sets up the physical domain with appropriate
-                dimensions</li>
-                <li>Configures fluid properties for both phases</li>
-                <li>Creates necessary directories for output</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span>
-<span id="cb4-2">  dtmax <span class="op">=</span> <span class="fl">1e-5</span><span class="op">;</span> <span class="co">// BEWARE of this for stability issues.</span></span>
-<span id="cb4-3"></span>
-<span id="cb4-4">  L0 <span class="op">=</span> Ldomain<span class="op">;</span></span>
-<span id="cb4-5">  origin<span class="op">(-</span>L0<span class="op">/</span><span class="fl">2.</span><span class="op">,</span> <span class="fl">0.</span><span class="op">);</span></span>
-<span id="cb4-6"></span>
-<span id="cb4-7">  <span class="co">// Values taken from the terminal. Here we use some representative values.</span></span>
-<span id="cb4-8">  <span class="co">// In production run, you can pass it from the command line.</span></span>
-<span id="cb4-9">  MAXlevel <span class="op">=</span> <span class="dv">10</span><span class="op">;</span> <span class="co">// atoi(argv[1]);</span></span>
-<span id="cb4-10">  De <span class="op">=</span> <span class="fl">0.1</span><span class="op">;</span>      <span class="co">// atof(argv[2]); // Use 1e30 to simulate the De → ∞ limit</span></span>
-<span id="cb4-11">  Ec <span class="op">=</span> <span class="fl">0.01</span><span class="op">;</span>     <span class="co">// atof(argv[3]);</span></span>
-<span id="cb4-12">  Oh <span class="op">=</span> <span class="fl">1e-2</span><span class="op">;</span>     <span class="co">// atof(argv[4]);</span></span>
-<span id="cb4-13">  Bond <span class="op">=</span> <span class="fl">1e-3</span><span class="op">;</span>   <span class="co">// atof(argv[5]);</span></span>
-<span id="cb4-14">  tmax <span class="op">=</span> <span class="fl">1e0</span><span class="op">;</span>    <span class="co">// atof(argv[6]);</span></span>
-<span id="cb4-15"></span>
-<span id="cb4-16">  <span class="co">// Ensure that all the variables were transferred properly from the terminal or job script.</span></span>
-<span id="cb4-17">  <span class="co">// if (argc &lt; 7){</span></span>
-<span id="cb4-18">  <span class="co">//   fprintf(ferr, &quot;Lack of command line arguments. Check! Need %d more arguments\n&quot;, 7-argc);</span></span>
-<span id="cb4-19">  <span class="co">//   return 1;</span></span>
-<span id="cb4-20">  <span class="co">// }</span></span>
-<span id="cb4-21"></span>
-<span id="cb4-22">  init_grid<span class="op">(</span><span class="dv">1</span> <span class="op">&lt;&lt;</span> <span class="dv">5</span><span class="op">);</span></span>
-<span id="cb4-23"></span>
-<span id="cb4-24">  <span class="co">// Create a folder named intermediate where all the simulation snapshots are stored.</span></span>
-<span id="cb4-25">  <span class="dt">char</span> comm<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
-<span id="cb4-26">  sprintf<span class="op">(</span>comm<span class="op">,</span> <span class="st">&quot;mkdir -p intermediate&quot;</span><span class="op">);</span></span>
-<span id="cb4-27">  system<span class="op">(</span>comm<span class="op">);</span></span>
-<span id="cb4-28"></span>
-<span id="cb4-29">  <span class="co">// Name of the restart file. See writingFiles event.</span></span>
-<span id="cb4-30">  sprintf<span class="op">(</span>dumpFile<span class="op">,</span> <span class="st">&quot;restart&quot;</span><span class="op">);</span></span></code></pre></div></div>
-                <h2 id="physical-properties-configuration">Physical
-                Properties Configuration</h2>
-                <p>Sets up the material properties for both phases: -
-                <code>rho1</code>, <code>rho2</code>: Density of liquid
-                and gas phases - <code>mu1</code>, <code>mu2</code>:
-                Dynamic viscosity of liquid and gas phases -
-                <code>lambda1</code>, <code>lambda2</code>: Relaxation
-                times - <code>G1</code>, <code>G2</code>: Elastic
-                moduli</p>
-                <p>Dimensionless parameters: - <code>Oh</code>:
-                Ohnesorge number for liquid phase - <code>Oha</code>:
-                Ohnesorge number for gas phase (= 2e-2 * Oh) -
-                <code>De</code>: Deborah number - <code>Ec</code>:
-                Elasto-capillary number - <code>Bond</code>: Bond
-                number</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1">  rho1 <span class="op">=</span> <span class="fl">1.</span><span class="op">,</span> rho2 <span class="op">=</span> <span class="fl">1e-3</span><span class="op">;</span></span>
-<span id="cb5-2">  Oha <span class="op">=</span> <span class="fl">2e-2</span> <span class="op">*</span> Oh<span class="op">;</span></span>
-<span id="cb5-3">  mu1 <span class="op">=</span> Oh<span class="op">,</span> mu2 <span class="op">=</span> Oha<span class="op">;</span></span>
-<span id="cb5-4">  lambda1 <span class="op">=</span> De<span class="op">;</span> lambda2 <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
-<span id="cb5-5">  G1 <span class="op">=</span> Ec<span class="op">;</span> G2 <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
-<span id="cb5-6"></span>
-<span id="cb5-7">  f<span class="op">.</span>sigma <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb5-8"></span>
-<span id="cb5-9">  TOLERANCE <span class="op">=</span> <span class="fl">1e-4</span><span class="op">;</span></span>
-<span id="cb5-10">  CFL <span class="op">=</span> <span class="fl">1e-1</span><span class="op">;</span></span>
-<span id="cb5-11"></span>
-<span id="cb5-12">  run<span class="op">();</span></span>
-<span id="cb5-13"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="initialization-event">Initialization Event</h2>
-                <p>Sets up the initial conditions for the
-                simulation.</p>
-                <p>The function attempts to restore from a dump file
-                first. If that fails: - For MPI runs: Ends with an error
-                - For non-MPI runs: Tries to load an initial shape from
-                a data file, creates a distance field, and initializes
-                the volume fraction</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1">event init<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-2"><span class="pp">#if _MPI </span><span class="co">// This is for supercomputers without OpenMP support</span></span>
-<span id="cb6-3">  <span class="cf">if</span> <span class="op">(!</span>restore<span class="op">(</span>file <span class="op">=</span> dumpFile<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb6-4">    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Cannot restored from a dump file!</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb6-5">  <span class="op">}</span></span>
-<span id="cb6-6"><span class="pp">#else  </span><span class="co">// Note that distance.h is incompatible with OpenMPI. So, the below code should not be used with MPI</span></span>
-<span id="cb6-7">  <span class="cf">if</span> <span class="op">(!</span>restore<span class="op">(</span>file <span class="op">=</span> dumpFile<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb6-8">    <span class="dt">char</span> filename<span class="op">[</span><span class="dv">60</span><span class="op">];</span></span>
-<span id="cb6-9">    sprintf<span class="op">(</span>filename<span class="op">,</span> <span class="st">&quot;Bo</span><span class="sc">%5.4f</span><span class="st">.dat&quot;</span><span class="op">,</span> Bond<span class="op">);</span></span>
-<span id="cb6-10">    <span class="dt">FILE</span> <span class="op">*</span>fp <span class="op">=</span> fopen<span class="op">(</span>filename<span class="op">,</span> <span class="st">&quot;rb&quot;</span><span class="op">);</span></span>
-<span id="cb6-11">    <span class="cf">if</span> <span class="op">(</span>fp <span class="op">==</span> NULL<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-12">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;There is no file named </span><span class="sc">%s\n</span><span class="st">&quot;</span><span class="op">,</span> filename<span class="op">);</span></span>
-<span id="cb6-13">      <span class="co">// Try in folder one level up</span></span>
-<span id="cb6-14">      sprintf<span class="op">(</span>filename<span class="op">,</span> <span class="st">&quot;../Bo</span><span class="sc">%5.4f</span><span class="st">.dat&quot;</span><span class="op">,</span> Bond<span class="op">);</span></span>
-<span id="cb6-15">      fp <span class="op">=</span> fopen<span class="op">(</span>filename<span class="op">,</span> <span class="st">&quot;rb&quot;</span><span class="op">);</span></span>
-<span id="cb6-16">      <span class="cf">if</span> <span class="op">(</span>fp <span class="op">==</span> NULL<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-17">        fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;There is no file named </span><span class="sc">%s\n</span><span class="st">&quot;</span><span class="op">,</span> filename<span class="op">);</span></span>
-<span id="cb6-18">        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb6-19">      <span class="op">}</span></span>
-<span id="cb6-20">    <span class="op">}</span></span>
-<span id="cb6-21">    coord <span class="op">*</span>InitialShape<span class="op">;</span></span>
-<span id="cb6-22">    InitialShape <span class="op">=</span> input_xy<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb6-23">    fclose<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb6-24">    scalar d<span class="op">[];</span></span>
-<span id="cb6-25">    distance<span class="op">(</span>d<span class="op">,</span> InitialShape<span class="op">);</span></span>
-<span id="cb6-26"></span>
-<span id="cb6-27">    <span class="cf">while</span> <span class="op">(</span>adapt_wavelet<span class="op">((</span>scalar <span class="op">*){</span>f<span class="op">,</span> d<span class="op">},</span> <span class="op">(</span><span class="dt">double</span><span class="op">[]){</span><span class="fl">1e-8</span><span class="op">,</span> <span class="fl">1e-8</span><span class="op">},</span> MAXlevel<span class="op">).</span>nf<span class="op">);</span></span>
-<span id="cb6-28"></span>
-<span id="cb6-29">    <span class="co">// The distance function is defined at the center of each cell, we have</span></span>
-<span id="cb6-30">    <span class="co">// to calculate the value of this function at each vertex.</span></span>
-<span id="cb6-31">    vertex scalar phi<span class="op">[];</span></span>
-<span id="cb6-32">    foreach_vertex<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb6-33">      phi<span class="op">[]</span> <span class="op">=</span> <span class="op">-(</span>d<span class="op">[]</span> <span class="op">+</span> d<span class="op">[-</span><span class="dv">1</span><span class="op">]</span> <span class="op">+</span> d<span class="op">[</span><span class="dv">0</span><span class="op">,-</span><span class="dv">1</span><span class="op">]</span> <span class="op">+</span> d<span class="op">[-</span><span class="dv">1</span><span class="op">,-</span><span class="dv">1</span><span class="op">])/</span><span class="fl">4.</span><span class="op">;</span></span>
-<span id="cb6-34">    <span class="op">}</span></span>
-<span id="cb6-35"></span>
-<span id="cb6-36">    <span class="co">// We can now initialize the volume fraction of the domain.</span></span>
-<span id="cb6-37">    fractions<span class="op">(</span>phi<span class="op">,</span> f<span class="op">);</span></span>
-<span id="cb6-38">  <span class="op">}</span></span>
-<span id="cb6-39">  <span class="co">// return 1;</span></span>
-<span id="cb6-40"><span class="pp">#endif</span></span>
-<span id="cb6-41"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="adaptive-mesh-refinement">Adaptive Mesh
-                Refinement</h2>
-                <p>Refines the mesh based on gradients of key fields: -
-                Volume fraction - Velocity components - Conformation
-                tensor components - Curvature</p>
-                <p>The refinement criteria are set by the error
-                tolerance parameters defined at the beginning of the
-                file. This adaptive approach allows for high resolution
-                in regions of interest while maintaining computational
-                efficiency.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1">event adapt<span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb7-2">  scalar KAPPA<span class="op">[];</span></span>
-<span id="cb7-3">  curvature<span class="op">(</span>f<span class="op">,</span> KAPPA<span class="op">);</span></span>
-<span id="cb7-4"></span>
-<span id="cb7-5"><span class="pp">#if !_SCALAR</span></span>
-<span id="cb7-6">  adapt_wavelet<span class="op">((</span>scalar <span class="op">*){</span>f<span class="op">,</span> u<span class="op">.</span>x<span class="op">,</span> u<span class="op">.</span>y<span class="op">,</span> conform_p<span class="op">.</span>x<span class="op">.</span>x<span class="op">,</span> conform_p<span class="op">.</span>y<span class="op">.</span>y<span class="op">,</span> conform_p<span class="op">.</span>y<span class="op">.</span>x<span class="op">,</span> conform_qq<span class="op">,</span> KAPPA<span class="op">},</span></span>
-<span id="cb7-7">    <span class="op">(</span><span class="dt">double</span><span class="op">[]){</span>fErr<span class="op">,</span> VelErr<span class="op">,</span> VelErr<span class="op">,</span> AErr<span class="op">,</span> AErr<span class="op">,</span> AErr<span class="op">,</span> AErr<span class="op">,</span> KErr<span class="op">},</span></span>
-<span id="cb7-8">    MAXlevel<span class="op">,</span> MAXlevel<span class="op">-</span><span class="dv">6</span><span class="op">);</span></span>
-<span id="cb7-9"><span class="pp">#else</span></span>
-<span id="cb7-10">  adapt_wavelet<span class="op">((</span>scalar <span class="op">*){</span>f<span class="op">,</span> u<span class="op">.</span>x<span class="op">,</span> u<span class="op">.</span>y<span class="op">,</span> A11<span class="op">,</span> A22<span class="op">,</span> A12<span class="op">,</span> AThTh<span class="op">,</span> KAPPA<span class="op">},</span></span>
-<span id="cb7-11">    <span class="op">(</span><span class="dt">double</span><span class="op">[]){</span>fErr<span class="op">,</span> VelErr<span class="op">,</span> VelErr<span class="op">,</span> AErr<span class="op">,</span> AErr<span class="op">,</span> AErr<span class="op">,</span> AErr<span class="op">,</span> KErr<span class="op">},</span></span>
-<span id="cb7-12">    MAXlevel<span class="op">,</span> MAXlevel<span class="op">-</span><span class="dv">6</span><span class="op">);</span></span>
-<span id="cb7-13"><span class="pp">#endif</span></span>
-<span id="cb7-14"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="output-management">Output Management</h2>
-                <p>Creates periodic snapshots of the simulation state. -
-                Dumps restart files for simulation recovery - Saves
-                intermediate snapshots at regular intervals defined by
-                <code>tsnap</code></p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1">event writingFiles<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> t <span class="op">+=</span> tsnap<span class="op">;</span> t <span class="op">&lt;=</span> tmax<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-2">  dump<span class="op">(</span>file <span class="op">=</span> dumpFile<span class="op">);</span></span>
-<span id="cb8-3">  sprintf<span class="op">(</span>nameOut<span class="op">,</span> <span class="st">&quot;intermediate/snapshot-</span><span class="sc">%5.4f</span><span class="st">&quot;</span><span class="op">,</span> t<span class="op">);</span></span>
-<span id="cb8-4">  dump<span class="op">(</span>file <span class="op">=</span> nameOut<span class="op">);</span></span>
-<span id="cb8-5"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="simulation-termination">Simulation
-                Termination</h2>
-                <p>Writes a final summary of the simulation parameters
-                when the simulation ends.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb9-1">event end<span class="op">(</span>t <span class="op">=</span> end<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-2">  <span class="cf">if</span> <span class="op">(</span>pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb9-3">    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Level </span><span class="sc">%d</span><span class="st">, De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e</span><span class="st">, Oh </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, Bo </span><span class="sc">%4.3f\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb9-4">            MAXlevel<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">,</span> Oh<span class="op">,</span> Oha<span class="op">,</span> Bond<span class="op">);</span></span>
-<span id="cb9-5"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="simulation-logging">Simulation Logging</h2>
-                <p>Records key simulation data at each timestep: -
-                Iteration number - Timestep size - Current simulation
-                time - Kinetic energy</p>
-                <p>Also performs safety checks: - Monitors kinetic
-                energy for stability - Terminates simulation if energy
-                becomes too high or too low - Creates log files for
-                post-processing analysis</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb10-1">event logWriting<span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb10-2">  <span class="co">// Calculate kinetic energy</span></span>
-<span id="cb10-3">  <span class="dt">double</span> ke <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
-<span id="cb10-4">  foreach<span class="op">(</span>reduction<span class="op">(+:</span>ke<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb10-5">    ke <span class="op">+=</span> <span class="op">(</span><span class="dv">2</span><span class="op">*</span>pi<span class="op">*</span>y<span class="op">)*(</span><span class="fl">0.5</span><span class="op">*</span>rho<span class="op">(</span>f<span class="op">[])*(</span>sq<span class="op">(</span>u<span class="op">.</span>x<span class="op">[])</span> <span class="op">+</span> sq<span class="op">(</span>u<span class="op">.</span>y<span class="op">[])))*</span>sq<span class="op">(</span>Delta<span class="op">);</span></span>
-<span id="cb10-6">  <span class="op">}</span></span>
-<span id="cb10-7"></span>
-<span id="cb10-8">  <span class="cf">if</span> <span class="op">(</span>pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-9">    <span class="dt">static</span> <span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">;</span></span>
-<span id="cb10-10">    <span class="cf">if</span> <span class="op">(</span>i <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-11">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Level </span><span class="sc">%d</span><span class="st">, De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e</span><span class="st">, Oh </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, Bo </span><span class="sc">%4.3f\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb10-12">              MAXlevel<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">,</span> Oh<span class="op">,</span> Oha<span class="op">,</span> Bond<span class="op">);</span></span>
-<span id="cb10-13">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;De Ec Oh i dt t ke</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb10-14">      fp <span class="op">=</span> fopen<span class="op">(</span><span class="st">&quot;log&quot;</span><span class="op">,</span> <span class="st">&quot;w&quot;</span><span class="op">);</span></span>
-<span id="cb10-15">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;Level </span><span class="sc">%d</span><span class="st">, De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e</span><span class="st">, Oh </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, Bo </span><span class="sc">%4.3f\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb10-16">              MAXlevel<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">,</span> Oh<span class="op">,</span> Oha<span class="op">,</span> Bond<span class="op">);</span></span>
-<span id="cb10-17">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;i dt t ke</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb10-18">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g\n</span><span class="st">&quot;</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
-<span id="cb10-19">      fclose<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb10-20">    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb10-21">      fp <span class="op">=</span> fopen<span class="op">(</span><span class="st">&quot;log&quot;</span><span class="op">,</span> <span class="st">&quot;a&quot;</span><span class="op">);</span></span>
-<span id="cb10-22">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g\n</span><span class="st">&quot;</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
-<span id="cb10-23">      fclose<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb10-24">    <span class="op">}</span></span>
-<span id="cb10-25">    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g\n</span><span class="st">&quot;</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
-<span id="cb10-26"></span>
-<span id="cb10-27">    assert<span class="op">(</span>ke <span class="op">&gt;</span> <span class="op">-</span><span class="fl">1e-10</span><span class="op">);</span></span>
-<span id="cb10-28"></span>
-<span id="cb10-29">    <span class="co">// Check for energy blowup (numerical instability)</span></span>
-<span id="cb10-30">    <span class="cf">if</span> <span class="op">(</span>ke <span class="op">&gt;</span> <span class="fl">1e2</span> <span class="op">&amp;&amp;</span> i <span class="op">&gt;</span> <span class="fl">1e1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-31">      <span class="cf">if</span> <span class="op">(</span>pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-32">        fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;The kinetic energy blew up. Stopping simulation</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb10-33">        fp <span class="op">=</span> fopen<span class="op">(</span><span class="st">&quot;log&quot;</span><span class="op">,</span> <span class="st">&quot;a&quot;</span><span class="op">);</span></span>
-<span id="cb10-34">        fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;The kinetic energy blew up. Stopping simulation</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb10-35">        fclose<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb10-36">        dump<span class="op">(</span>file <span class="op">=</span> dumpFile<span class="op">);</span></span>
-<span id="cb10-37">        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb10-38">      <span class="op">}</span></span>
-<span id="cb10-39">    <span class="op">}</span></span>
-<span id="cb10-40">    assert<span class="op">(</span>ke <span class="op">&lt;</span> <span class="fl">1e2</span><span class="op">);</span></span>
-<span id="cb10-41"></span>
-<span id="cb10-42">    <span class="co">// Check for energy dissipation below threshold</span></span>
-<span id="cb10-43">    <span class="cf">if</span> <span class="op">(</span>ke <span class="op">&lt;</span> <span class="fl">1e-6</span> <span class="op">&amp;&amp;</span> i <span class="op">&gt;</span> <span class="fl">1e1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-44">      <span class="cf">if</span> <span class="op">(</span>pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-45">        fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;kinetic energy too small now! Stopping!</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb10-46">        dump<span class="op">(</span>file <span class="op">=</span> dumpFile<span class="op">);</span></span>
-<span id="cb10-47">        fp <span class="op">=</span> fopen<span class="op">(</span><span class="st">&quot;log&quot;</span><span class="op">,</span> <span class="st">&quot;a&quot;</span><span class="op">);</span></span>
-<span id="cb10-48">        fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;kinetic energy too small now! Stopping!</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb10-49">        fclose<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb10-50">        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb10-51">      <span class="op">}</span></span>
-<span id="cb10-52">    <span class="op">}</span></span>
-<span id="cb10-53">  <span class="op">}</span></span>
-<span id="cb10-54"><span class="op">}</span></span></code></pre></div></div>
+@file burstingBubbleVE.c
+@author Vatsal Sanjay and Ayush Dixit
+@version 1.0
+@date Nov 23, 2024
+- Work used in the paper: DOI: 10.1017/jfm.2025.237
+*/
+
+#include "axi.h"
+#include "navier-stokes/centered.h"
+
+// Uncomment to use the scalar version of the viscoelastic code
+#define _SCALAR 1
+
+#if !_SCALAR
+#include "log-conform-viscoelastic.h" 
+#else 
+#include "log-conform-viscoelastic-scalar-2D.h"
+#endif
+
+/**
+## Simulation Parameters
+
+- `FILTERED`: Enable density and viscosity jump smoothing
+- `tsnap`: Time interval between snapshots (default: 1e-2)
+- `fErr`: Error tolerance for volume fraction (1e-3)
+- `KErr`: Error tolerance for curvature calculation (1e-6)
+- `VelErr`: Error tolerance for velocity field (1e-3)
+- `AErr`: Error tolerance for conformation tensor (1e-3)
+- `Ldomain`: Domain size in characteristic lengths (8)
+*/
+#define FILTERED 1// Smear density and viscosity jumps
+#include "two-phaseVE.h"
+#include "navier-stokes/conserving.h"
+#include "tension.h"
+
+#if !_MPI
+#include "distance.h"
+#endif
+
+#define tsnap (1e-2) // 0.001 only for some cases. 
+
+// Error tolerances
+#define fErr (1e-3)  // Error tolerance in f1 VOF
+#define VelErr (1e-3) // Error tolerances in velocity - Use 1e-2 for low Oh and 1e-3 to 5e-3 for high Oh/moderate to high J
+#define AErr (1e-3)   // Error tolerances in conformation inside the liquid
+
+// Domain size
+#define Ldomain 8
+
+// Boundary conditions - outflow on the right boundary
+u.n[right] = neumann(0.);
+p[right] = dirichlet(0.);
+
+int MAXlevel;
+// Physical parameters:
+// Oh -&gt; Solvent Ohnesorge number
+// Oha -&gt; air Ohnesorge number
+// De -&gt; Deborah number
+// Ec -&gt; Elasto-capillary number
+double Oh, Oha, De, Ec, Bond, tmax;
+char nameOut[80], dumpFile[80];
+
+/**
+## Main Function
+
+Initializes the simulation parameters and sets up the domain.
+
+- Uses command line arguments to set simulation parameters
+- Sets up the physical domain with appropriate dimensions
+- Configures fluid properties for both phases
+- Creates necessary directories for output
+*/
+int main(int argc, char const *argv[]) {
+  dtmax = 1e-5; // BEWARE of this for stability issues. 
+
+  L0 = Ldomain;
+  origin(-L0/2., 0.);
+
+  // Ensure that all the variables were transferred properly from the terminal or job script.
+  if (argc &lt; 7){
+    fprintf(ferr, "Usage: %s MAXlevel De Ec Oh Bond tmax\n", argv[0]);
+    fprintf(ferr, "Lack of command line arguments. Need %d more arguments\n", 7-argc);
+    return 1;
+  }
+
+  // Values taken from the terminal
+  MAXlevel = atoi(argv[1]);
+  De = atof(argv[2]); // Use 1e30 to simulate the De → ∞ limit
+  Ec = atof(argv[3]);
+  Oh = atof(argv[4]);
+  Bond = atof(argv[5]);
+  tmax = atof(argv[6]);
+
+  init_grid(1 &lt;&lt; 5);
+
+  // Create a folder named intermediate where all the simulation snapshots are stored.
+  char comm[80];
+  sprintf(comm, "mkdir -p intermediate");
+  system(comm);
+
+  // Name of the restart file. See writingFiles event.
+  sprintf(dumpFile, "restart");
+
+  /**
+  ## Physical Properties Configuration
+
+  Sets up the material properties for both phases:
+  - `rho1`, `rho2`: Density of liquid and gas phases
+  - `mu1`, `mu2`: Dynamic viscosity of liquid and gas phases
+  - `lambda1`, `lambda2`: Relaxation times
+  - `G1`, `G2`: Elastic moduli
+
+  Dimensionless parameters:
+  - `Oh`: Ohnesorge number for liquid phase
+  - `Oha`: Ohnesorge number for gas phase (= 2e-2 * Oh)
+  - `De`: Deborah number
+  - `Ec`: Elasto-capillary number
+  - `Bond`: Bond number
+  */
+  rho1 = 1., rho2 = 1e-3;
+  Oha = 2e-2 * Oh;
+  mu1 = Oh, mu2 = Oha;
+  lambda1 = De; lambda2 = 0.;
+  G1 = Ec; G2 = 0.;
+
+  f.sigma = 1.0;
+
+  TOLERANCE = 1e-4;
+  CFL = 1e-1;
+
+  run();
+}
+
+/**
+## Initialization Event
+
+Sets up the initial conditions for the simulation.
+
+The function attempts to restore from a dump file first. If that fails:
+- For MPI runs: Ends with an error
+- For non-MPI runs: Tries to load an initial shape from a data file,
+  creates a distance field, and initializes the volume fraction
+*/
+event init(t = 0) {
+#if _MPI // This is for supercomputers without OpenMP support
+  if (!restore(file = dumpFile)) {
+    fprintf(ferr, "Cannot restored from a dump file!\n");
+  }
+#else  // Note that distance.h is incompatible with OpenMPI. So, the below code should not be used with MPI
+  if (!restore(file = dumpFile)) {
+    char filename[60];
+    sprintf(filename, "Bo%5.4f.dat", Bond);
+    FILE *fp = fopen(filename, "rb");
+    if (fp == NULL) {
+      fprintf(ferr, "There is no file named %s\n", filename);
+      // Try in folder one level up
+      sprintf(filename, "../Bo%5.4f.dat", Bond);
+      fp = fopen(filename, "rb");
+      if (fp == NULL) {
+        fprintf(ferr, "There is no file named %s\n", filename);
+        return 1;
+      }
+    }
+    coord *InitialShape;
+    InitialShape = input_xy(fp);
+    fclose(fp);
+    scalar d[];
+    distance(d, InitialShape);
+
+    while (adapt_wavelet((scalar *){f, d}, (double[]){1e-8, 1e-8}, MAXlevel).nf);
+
+    // The distance function is defined at the center of each cell, we have
+    // to calculate the value of this function at each vertex. 
+    vertex scalar phi[];
+    foreach_vertex() {
+      phi[] = -(d[] + d[-1] + d[0,-1] + d[-1,-1])/4.;
+    }
+
+    // We can now initialize the volume fraction of the domain. 
+    fractions(phi, f);
+  }
+  // return 1;
+#endif
+}
+
+/**
+## Adaptive Mesh Refinement
+
+Refines the mesh based on gradients of key fields:
+- Volume fraction
+- Velocity components
+- Conformation tensor components
+- Curvature
+
+The refinement criteria are set by the error tolerance parameters defined
+at the beginning of the file. This adaptive approach allows for high resolution
+in regions of interest while maintaining computational efficiency.
+*/
+event adapt(i++) {
+  scalar KAPPA[];
+  curvature(f, KAPPA);
+
+  adapt_wavelet((scalar *){f, u.x, u.y},
+    (double[]){fErr, VelErr, VelErr},
+    MAXlevel, MAXlevel-6);
+
+// #if !_SCALAR
+//   adapt_wavelet((scalar *){f, u.x, u.y, conform_p.x.x, conform_p.y.y, conform_p.y.x, conform_qq, KAPPA},
+//     (double[]){fErr, VelErr, VelErr, AErr, AErr, AErr, AErr, KErr},
+//     MAXlevel, MAXlevel-6);
+// #else
+//   adapt_wavelet((scalar *){f, u.x, u.y, A11, A22, A12, AThTh, KAPPA},
+//     (double[]){fErr, VelErr, VelErr, AErr, AErr, AErr, AErr, KErr},
+//     MAXlevel, MAXlevel-6);
+// #endif
+}
+
+/**
+## Output Management
+
+Creates periodic snapshots of the simulation state.
+- Dumps restart files for simulation recovery
+- Saves intermediate snapshots at regular intervals defined by `tsnap`
+*/
+event writingFiles(t = 0; t += tsnap; t &lt;= tmax) {
+  dump(file = dumpFile);
+  sprintf(nameOut, "intermediate/snapshot-%5.4f", t);
+  dump(file = nameOut);
+}
+
+/**
+## Simulation Termination
+
+Writes a final summary of the simulation parameters when the simulation ends.
+*/
+event end(t = end) {
+  if (pid() == 0)
+    fprintf(ferr, "Level %d, De %2.1e, Ec %2.1e, Oh %2.1e, Oha %2.1e, Bo %4.3f\n", 
+            MAXlevel, De, Ec, Oh, Oha, Bond);
+}
+
+/**
+## Simulation Logging
+
+Records key simulation data at each timestep:
+- Iteration number
+- Timestep size
+- Current simulation time
+- Kinetic energy
+
+Also performs safety checks:
+- Monitors kinetic energy for stability
+- Terminates simulation if energy becomes too high or too low
+- Creates log files for post-processing analysis
+*/
+event logWriting(i++) {
+  // Calculate kinetic energy
+  double ke = 0.;
+  foreach(reduction(+:ke)) {
+    ke += (2*pi*y)*(0.5*rho(f[])*(sq(u.x[]) + sq(u.y[])))*sq(Delta);
+  }
+
+  if (pid() == 0) {
+    static FILE *fp;
+    if (i == 0) {
+      fprintf(ferr, "Level %d, De %2.1e, Ec %2.1e, Oh %2.1e, Oha %2.1e, Bo %4.3f\n", 
+              MAXlevel, De, Ec, Oh, Oha, Bond);
+      fprintf(ferr, "De Ec Oh i dt t ke\n");
+      fp = fopen("log", "w");
+      fprintf(fp, "Level %d, De %2.1e, Ec %2.1e, Oh %2.1e, Oha %2.1e, Bo %4.3f\n", 
+              MAXlevel, De, Ec, Oh, Oha, Bond);
+      fprintf(fp, "i dt t ke\n");
+      fprintf(fp, "%d %g %g %g\n", i, dt, t, ke);
+      fclose(fp);
+    } else {
+      fp = fopen("log", "a");
+      fprintf(fp, "%d %g %g %g\n", i, dt, t, ke);
+      fclose(fp);
+    }
+    fprintf(ferr, "%d %g %g %g\n", i, dt, t, ke);
+
+    assert(ke &gt; -1e-10);
+
+    // Check for energy blowup (numerical instability)
+    if (ke &gt; 1e2 &amp;&amp; i &gt; 1e1) {
+      if (pid() == 0) {
+        fprintf(ferr, "The kinetic energy blew up. Stopping simulation\n");
+        fp = fopen("log", "a");
+        fprintf(fp, "The kinetic energy blew up. Stopping simulation\n");
+        fclose(fp);
+        dump(file = dumpFile);
+        return 1;
+      }
+    }
+    assert(ke &lt; 1e2);
+
+    // Check for energy dissipation below threshold
+    if (ke &lt; 1e-6 &amp;&amp; i &gt; 1e1) {
+      if (pid() == 0) {
+        fprintf(ferr, "kinetic energy too small now! Stopping!\n");
+        dump(file = dumpFile);
+        fp = fopen("log", "a");
+        fprintf(fp, "kinetic energy too small now! Stopping!\n");
+        fclose(fp);
+        return 1;
+      }
+    }
+  }
+}</code></pre></div>
+
             </div>
         </main>
 

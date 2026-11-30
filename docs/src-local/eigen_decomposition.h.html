@@ -13,7 +13,7 @@
       // Handle localStorage access errors (private browsing, cookies disabled)
       console.warn('Unable to access localStorage:', storageError);
     }
-
+    
     let prefersDark = false;
     try {
       prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,7 +21,7 @@
       // Handle matchMedia access errors (unsupported browsers)
       console.warn('Unable to check media query:', mediaError);
     }
-
+    
     const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     // Add theme class for CSS targeting
@@ -55,20 +55,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -78,13 +78,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -92,7 +92,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -101,36 +101,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -143,7 +143,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -152,12 +152,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -167,8 +167,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
-  <title>src-local/eigen_decomposition.h | Viscoelastic Worthington Jets & Droplets Produced by Bursting Bubbles</title>
-
+  <title>src-local/eigen_decomposition.h | Viscoelastic Worthington Jets &amp; Droplets Produced by Bursting Bubbles</title>
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -178,19 +178,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -198,10 +198,10 @@
   </style>
 
   <!-- Critical Meta Tags -->
-  <meta name="description" content="This module provides algorithms for computing eigenvalues and eigenvectors of 3x3 symmetric matrices, which are commonly encountered in computational fluid d...">
+  <meta name="description" content="static void tridiagonalizesymmetric3x3(double matrix[3][3], double eigenvectors[3][3], double diagonal[3], double subdiagonal[2]) { const int size = 3; doubl...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="decomposition, eigen">
+  <meta name="keywords" content="calculates, decomposition, eigen, reduces">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
@@ -250,7 +250,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -258,21 +258,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -299,11 +299,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -324,7 +324,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles";</script>
@@ -410,255 +411,176 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">src-local/eigen_decomposition.h</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Viscoelastic-Worthington-jets-and-droplets-produced-by-bursting-bubbles/raw/main/src-local/eigen_decomposition.h" class="raw-file-button" target="_blank">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
-
-                <h1 id="matrix-eigenvalue-solver">Matrix Eigenvalue
-                Solver</h1>
-                <p>This module provides algorithms for computing
-                eigenvalues and eigenvectors of 3x3 symmetric matrices,
-                which are commonly encountered in computational fluid
-                dynamics, solid mechanics, and other physics-based
-                simulations.</p>
-                <h2 id="mathematical-background">Mathematical
-                Background</h2>
-                <p>The implementation uses the Householder
-                transformation to reduce a symmetric matrix to
-                tridiagonal form, followed by the QL algorithm with
-                implicit shifts to compute the eigenvalues and
-                eigenvectors.</p>
-                <p>For a 3x3 symmetric matrix, these methods are
-                particularly efficient and numerically stable, providing
-                accurate results even for matrices with closely spaced
-                eigenvalues.</p>
-                <h3
-                id="tridiagonalize-a-3x3-symmetric-matrix">Tridiagonalize
-                a 3x3 Symmetric Matrix</h3>
-                <p>Reduces a 3x3 symmetric matrix to tridiagonal form
-                using the Householder method, which applies a series of
-                orthogonal transformations to eliminate elements below
-                the subdiagonal.</p>
-                <ul>
-                <li>Parameters:
-                <ul>
-                <li>matrix[in]: Input 3x3 symmetric matrix to be
-                tridiagonalized</li>
-                <li>eigenvectors[out]: Orthogonal matrix of Householder
-                vectors</li>
-                <li>diagonal[out]: Diagonal elements of the resulting
-                tridiagonal matrix</li>
-                <li>subdiagonal[out]: Subdiagonal elements of the
-                tridiagonal matrix</li>
-                </ul></li>
-                <li>Implementation Notes:
-                <ul>
-                <li>The original matrix is preserved</li>
-                <li>The eigenvectors matrix is initialized to identity
-                and then transformed</li>
-                <li>The algorithm exploits the symmetry of the input
-                matrix</li>
-                </ul></li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#define SQUARE</span><span class="op">(</span><span class="pp">x</span><span class="op">)</span><span class="pp"> </span><span class="op">((</span><span class="pp">x</span><span class="op">)*(</span><span class="pp">x</span><span class="op">))</span><span class="pp"></span><span class="dv">36</span><span class="pp"></span></span>
+                
+                <h1 id="eigen_decomposition.h">eigen_decomposition.h</h1>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#define SQUARE</span><span class="op">(</span><span class="pp">x</span><span class="op">)</span><span class="pp"> </span><span class="op">((</span><span class="pp">x</span><span class="op">)*(</span><span class="pp">x</span><span class="op">))</span></span>
 <span id="cb1-2"></span>
-<span id="cb1-3"><span class="dt">static</span> <span class="dt">void</span> tridiagonalize_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
-<span id="cb1-4">                                         <span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
-<span id="cb1-5">                                         <span class="dt">double</span> diagonal<span class="op">[</span><span class="dv">3</span><span class="op">],</span></span>
-<span id="cb1-6">                                         <span class="dt">double</span> subdiagonal<span class="op">[</span><span class="dv">2</span><span class="op">])</span></span>
-<span id="cb1-7"><span class="op">{</span></span>
-<span id="cb1-8">  <span class="dt">const</span> <span class="dt">int</span> size <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
-<span id="cb1-9">  <span class="dt">double</span> householder_vector<span class="op">[</span>size<span class="op">],</span> temp_vector<span class="op">[</span>size<span class="op">];</span></span>
-<span id="cb1-10">  <span class="dt">double</span> omega<span class="op">,</span> scale<span class="op">,</span> sigma<span class="op">,</span> tau<span class="op">;</span></span>
-<span id="cb1-11"></span>
-<span id="cb1-12">  <span class="co">// Initialize eigenvectors to the identity matrix</span></span>
-<span id="cb1-13">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb1-14">    eigenvectors<span class="op">[</span>i<span class="op">][</span>i<span class="op">]</span> <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb1-15">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> i<span class="op">;</span> j<span class="op">++)</span></span>
-<span id="cb1-16">      eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">=</span> eigenvectors<span class="op">[</span>j<span class="op">][</span>i<span class="op">]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb1-17">  <span class="op">}</span></span>
-<span id="cb1-18"></span>
-<span id="cb1-19">  <span class="co">// Compute the first Householder reflection</span></span>
-<span id="cb1-20">  scale <span class="op">=</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">])</span> <span class="op">+</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">]);</span></span>
-<span id="cb1-21">  sigma <span class="op">=</span> <span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">?</span> <span class="op">-</span>sqrt<span class="op">(</span>scale<span class="op">)</span> <span class="op">:</span> sqrt<span class="op">(</span>scale<span class="op">);</span></span>
-<span id="cb1-22">  subdiagonal<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> sigma<span class="op">;</span></span>
-<span id="cb1-23">  tau <span class="op">=</span> sigma <span class="op">*</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">];</span></span>
-<span id="cb1-24">  householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> sigma<span class="op">;</span></span>
-<span id="cb1-25">  householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb1-3"><span class="co">/**</span></span>
+<span id="cb1-4"><span class="co"> * </span><span class="an">@brief</span><span class="co"> Tridiagonalize a 3x3 symmetric matrix using the Householder method.</span></span>
+<span id="cb1-5"><span class="co"> * </span></span>
+<span id="cb1-6"><span class="co"> * This function reduces a 3x3 symmetric matrix A to tridiagonal form.</span></span>
+<span id="cb1-7"><span class="co"> * </span></span>
+<span id="cb1-8"><span class="co"> * </span><span class="an">@param[in]</span><span class="co">  </span><span class="cv">matrix</span><span class="co">        Input 3x3 symmetric matrix</span></span>
+<span id="cb1-9"><span class="co"> * </span><span class="an">@param[out]</span><span class="co"> </span><span class="cv">eigenvectors</span><span class="co">  Orthogonal matrix of Householder vectors</span></span>
+<span id="cb1-10"><span class="co"> * </span><span class="an">@param[out]</span><span class="co"> </span><span class="cv">diagonal</span><span class="co">      Diagonal elements of the tridiagonal matrix</span></span>
+<span id="cb1-11"><span class="co"> * </span><span class="an">@param[out]</span><span class="co"> </span><span class="cv">subdiagonal</span><span class="co">   Subdiagonal elements of the tridiagonal matrix</span></span>
+<span id="cb1-12"><span class="co"> */</span></span>
+<span id="cb1-13"><span class="dt">static</span> <span class="dt">void</span> tridiagonalize_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span> </span>
+<span id="cb1-14">                                         <span class="dt">double</span> diagonal<span class="op">[</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> subdiagonal<span class="op">[</span><span class="dv">2</span><span class="op">])</span></span>
+<span id="cb1-15"><span class="op">{</span></span>
+<span id="cb1-16">    <span class="dt">const</span> <span class="dt">int</span> size <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb1-17">    <span class="dt">double</span> householder_vector<span class="op">[</span>size<span class="op">],</span> temp_vector<span class="op">[</span>size<span class="op">];</span></span>
+<span id="cb1-18">    <span class="dt">double</span> omega<span class="op">,</span> scale<span class="op">,</span> sigma<span class="op">,</span> tau<span class="op">;</span></span>
+<span id="cb1-19">    </span>
+<span id="cb1-20">    <span class="co">// Initialize eigenvectors to the identity matrix</span></span>
+<span id="cb1-21">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-22">        eigenvectors<span class="op">[</span>i<span class="op">][</span>i<span class="op">]</span> <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb1-23">        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> i<span class="op">;</span> j<span class="op">++)</span></span>
+<span id="cb1-24">            eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">=</span> eigenvectors<span class="op">[</span>j<span class="op">][</span>i<span class="op">]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb1-25">    <span class="op">}</span></span>
 <span id="cb1-26"></span>
-<span id="cb1-27">  omega <span class="op">=</span> scale <span class="op">-</span> tau<span class="op">;</span></span>
-<span id="cb1-28">  <span class="cf">if</span> <span class="op">(</span>omega <span class="op">&gt;</span> <span class="fl">0.0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-29">    omega <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> omega<span class="op">;</span></span>
-<span id="cb1-30">    sigma <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb1-31">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb1-32">      tau <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span>i<span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">+</span></span>
-<span id="cb1-33">            matrix<span class="op">[</span>i<span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
-<span id="cb1-34">      temp_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> omega <span class="op">*</span> tau<span class="op">;</span></span>
-<span id="cb1-35">      sigma <span class="op">+=</span> householder_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">*</span> tau<span class="op">;</span></span>
-<span id="cb1-36">    <span class="op">}</span></span>
-<span id="cb1-37">    sigma <span class="op">*=</span> <span class="fl">0.5</span> <span class="op">*</span> SQUARE<span class="op">(</span>omega<span class="op">);</span></span>
-<span id="cb1-38"></span>
-<span id="cb1-39">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
-<span id="cb1-40">      temp_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">-=</span> sigma <span class="op">*</span> householder_vector<span class="op">[</span>i<span class="op">];</span></span>
-<span id="cb1-41"></span>
-<span id="cb1-42">    diagonal<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">0</span><span class="op">];</span></span>
-<span id="cb1-43">    diagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> <span class="fl">2.0</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">];</span></span>
-<span id="cb1-44">    diagonal<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">2</span><span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> <span class="fl">2.0</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb1-27">    <span class="co">// Compute the first Householder reflection</span></span>
+<span id="cb1-28">    scale <span class="op">=</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">])</span> <span class="op">+</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">]);</span></span>
+<span id="cb1-29">    sigma <span class="op">=</span> <span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">?</span> <span class="op">-</span>sqrt<span class="op">(</span>scale<span class="op">)</span> <span class="op">:</span> sqrt<span class="op">(</span>scale<span class="op">);</span></span>
+<span id="cb1-30">    subdiagonal<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> sigma<span class="op">;</span></span>
+<span id="cb1-31">    tau <span class="op">=</span> sigma <span class="op">*</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb1-32">    householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> sigma<span class="op">;</span></span>
+<span id="cb1-33">    householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb1-34">    </span>
+<span id="cb1-35">    omega <span class="op">=</span> scale <span class="op">-</span> tau<span class="op">;</span></span>
+<span id="cb1-36">    <span class="cf">if</span> <span class="op">(</span>omega <span class="op">&gt;</span> <span class="fl">0.0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-37">        omega <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> omega<span class="op">;</span></span>
+<span id="cb1-38">        sigma <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb1-39">        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-40">            tau <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span>i<span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">+</span> matrix<span class="op">[</span>i<span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb1-41">            temp_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> omega <span class="op">*</span> tau<span class="op">;</span></span>
+<span id="cb1-42">            sigma <span class="op">+=</span> householder_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">*</span> tau<span class="op">;</span></span>
+<span id="cb1-43">        <span class="op">}</span></span>
+<span id="cb1-44">        sigma <span class="op">*=</span> <span class="fl">0.5</span> <span class="op">*</span> SQUARE<span class="op">(</span>omega<span class="op">);</span></span>
 <span id="cb1-45"></span>
-<span id="cb1-46">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> j <span class="op">&lt;</span> size<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb1-47">      tau <span class="op">=</span> omega <span class="op">*</span> householder_vector<span class="op">[</span>j<span class="op">];</span></span>
-<span id="cb1-48">      <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
-<span id="cb1-49">        eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">-=</span> tau <span class="op">*</span> householder_vector<span class="op">[</span>i<span class="op">];</span></span>
-<span id="cb1-50">    <span class="op">}</span></span>
-<span id="cb1-51"></span>
-<span id="cb1-52">    subdiagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> temp_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span></span>
-<span id="cb1-53">                     householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
-<span id="cb1-54">  <span class="op">}</span></span>
-<span id="cb1-55">  <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb1-56">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
-<span id="cb1-57">      diagonal<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span>i<span class="op">][</span>i<span class="op">];</span></span>
-<span id="cb1-58">    subdiagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
-<span id="cb1-59">  <span class="op">}</span></span>
-<span id="cb1-60"><span class="op">}</span></span></code></pre></div></div>
-                <p>### Compute Eigenvalues and Eigenvectors of a 3x3
-                Symmetric Matrix</p>
-                <p>Calculates the complete eigensystem (eigenvalues and
-                eigenvectors) of a 3x3 symmetric matrix using the QL
-                algorithm with implicit shifts, after first reducing the
-                matrix to tridiagonal form.</p>
-                <ul>
-                <li><p>Parameters:</p>
-                <ul>
-                <li>matrix[in]: Input 3x3 symmetric matrix whose
-                eigensystem will be computed</li>
-                <li>eigenvectors[out]: Matrix whose columns are the
-                eigenvectors</li>
-                <li>eigenvalues[out]: Array containing the
-                eigenvalues</li>
-                </ul></li>
-                <li><p>Return Value:</p>
-                <ul>
-                <li>0: Computation successful</li>
-                <li>-1: Algorithm failed to converge within the maximum
-                number of iterations</li>
-                </ul></li>
-                <li><p>Algorithm Details:</p>
-                <ul>
-                <li>First checks if the matrix is already diagonal</li>
-                <li>If not, tridiagonalizes the matrix using Householder
-                transformations</li>
-                <li>Applies the QL algorithm with implicit shifts to
-                compute eigenvalues</li>
-                <li>Maximum of 30 iterations are allowed for
-                convergence</li>
-                <li>Numerical tolerance of 1e-15 is used for detecting
-                diagonal matrices</li>
-                </ul></li>
-                <li><p>Usage Example:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">{{</span><span class="fl">1.0</span><span class="op">,</span> <span class="fl">0.5</span><span class="op">,</span> <span class="fl">0.3</span><span class="op">},</span></span>
-<span id="cb2-2">                       <span class="op">{</span><span class="fl">0.5</span><span class="op">,</span> <span class="fl">2.0</span><span class="op">,</span> <span class="fl">0.1</span><span class="op">},</span></span>
-<span id="cb2-3">                       <span class="op">{</span><span class="fl">0.3</span><span class="op">,</span> <span class="fl">0.1</span><span class="op">,</span> <span class="fl">3.0</span><span class="op">}};</span></span>
-<span id="cb2-4"><span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">];</span></span>
-<span id="cb2-5"><span class="dt">double</span> eigenvalues<span class="op">[</span><span class="dv">3</span><span class="op">];</span></span>
-<span id="cb2-6"></span>
-<span id="cb2-7"><span class="dt">int</span> result <span class="op">=</span> compute_eigensystem_symmetric_3x3<span class="op">(</span>matrix<span class="op">,</span> eigenvectors<span class="op">,</span> eigenvalues<span class="op">);</span></span>
-<span id="cb2-8"><span class="cf">if</span> <span class="op">(</span>result <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb2-9">  <span class="co">// Computation successful</span></span>
-<span id="cb2-10"><span class="op">}</span></span></code></pre></div></div></li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="dt">static</span> <span class="dt">int</span> compute_eigensystem_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
-<span id="cb3-2">                                            <span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
-<span id="cb3-3">                                            <span class="dt">double</span> eigenvalues<span class="op">[</span><span class="dv">3</span><span class="op">])</span></span>
-<span id="cb3-4"><span class="op">{</span></span>
-<span id="cb3-5">  <span class="dt">const</span> <span class="dt">int</span> size <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
-<span id="cb3-6">  <span class="dt">const</span> <span class="dt">int</span> max_iterations <span class="op">=</span> <span class="dv">30</span><span class="op">;</span></span>
-<span id="cb3-7">  <span class="dt">double</span> subdiagonal<span class="op">[</span><span class="dv">3</span><span class="op">];</span></span>
-<span id="cb3-8">  <span class="dt">double</span> g<span class="op">,</span> r<span class="op">,</span> p<span class="op">,</span> f<span class="op">,</span> b<span class="op">,</span> s<span class="op">,</span> c<span class="op">,</span> t<span class="op">;</span></span>
-<span id="cb3-9">  <span class="dt">int</span> iteration_count<span class="op">;</span></span>
-<span id="cb3-10">  <span class="dt">int</span> m<span class="op">;</span></span>
-<span id="cb3-11"></span>
-<span id="cb3-12">  <span class="co">// Check for diagonal matrix with unit entries</span></span>
-<span id="cb3-13">  <span class="cf">if</span> <span class="op">(</span>SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span> <span class="op">&amp;&amp;</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span> <span class="op">&amp;&amp;</span></span>
-<span id="cb3-14">      SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-15">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb3-16">      <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> size<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb3-17">        eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>i <span class="op">==</span> j<span class="op">)</span> <span class="op">?</span> <span class="fl">1.0</span> <span class="op">:</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb3-18">      <span class="op">}</span></span>
-<span id="cb3-19">      eigenvalues<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span>i<span class="op">][</span>i<span class="op">];</span></span>
-<span id="cb3-20">    <span class="op">}</span></span>
-<span id="cb3-21">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-22">  <span class="op">}</span></span>
-<span id="cb3-23"></span>
-<span id="cb3-24">  tridiagonalize_symmetric_3x3<span class="op">(</span>matrix<span class="op">,</span> eigenvectors<span class="op">,</span> eigenvalues<span class="op">,</span> subdiagonal<span class="op">);</span></span>
-<span id="cb3-25"></span>
-<span id="cb3-26">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> l <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> l <span class="op">&lt;</span> size <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> l<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb3-27">    iteration_count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-28">    <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-29">      <span class="cf">for</span> <span class="op">(</span>m <span class="op">=</span> l<span class="op">;</span> m <span class="op">&lt;=</span> size <span class="op">-</span> <span class="dv">2</span><span class="op">;</span> m<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb3-30">        g <span class="op">=</span> fabs<span class="op">(</span>eigenvalues<span class="op">[</span>m<span class="op">])</span> <span class="op">+</span> fabs<span class="op">(</span>eigenvalues<span class="op">[</span>m<span class="op">+</span><span class="dv">1</span><span class="op">]);</span></span>
-<span id="cb3-31">        <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>subdiagonal<span class="op">[</span>m<span class="op">])</span> <span class="op">+</span> g <span class="op">==</span> g<span class="op">)</span></span>
-<span id="cb3-32">          <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb3-33">      <span class="op">}</span></span>
-<span id="cb3-34">      <span class="cf">if</span> <span class="op">(</span>m <span class="op">==</span> l<span class="op">)</span></span>
-<span id="cb3-35">        <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb3-36"></span>
-<span id="cb3-37">      <span class="cf">if</span> <span class="op">(</span>iteration_count<span class="op">++</span> <span class="op">&gt;=</span> max_iterations<span class="op">)</span></span>
-<span id="cb3-38">        <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
-<span id="cb3-39"></span>
-<span id="cb3-40">      g <span class="op">=</span> <span class="op">(</span>eigenvalues<span class="op">[</span>l<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> eigenvalues<span class="op">[</span>l<span class="op">])</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2.0</span> <span class="op">*</span> subdiagonal<span class="op">[</span>l<span class="op">]);</span></span>
-<span id="cb3-41">      r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>g<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
-<span id="cb3-42">      g <span class="op">=</span> eigenvalues<span class="op">[</span>m<span class="op">]</span> <span class="op">-</span> eigenvalues<span class="op">[</span>l<span class="op">]</span> <span class="op">+</span> subdiagonal<span class="op">[</span>l<span class="op">]</span> <span class="op">/</span></span>
-<span id="cb3-43">          <span class="op">(</span>g <span class="op">+</span> <span class="op">(</span>g <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> fabs<span class="op">(</span>r<span class="op">)</span> <span class="op">:</span> <span class="op">-</span>fabs<span class="op">(</span>r<span class="op">)));</span></span>
-<span id="cb3-44"></span>
-<span id="cb3-45">      s <span class="op">=</span> c <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb3-46">      p <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb3-47">      <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> m <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&gt;=</span> l<span class="op">;</span> i<span class="op">--)</span> <span class="op">{</span></span>
-<span id="cb3-48">        f <span class="op">=</span> s <span class="op">*</span> subdiagonal<span class="op">[</span>i<span class="op">];</span></span>
-<span id="cb3-49">        b <span class="op">=</span> c <span class="op">*</span> subdiagonal<span class="op">[</span>i<span class="op">];</span></span>
-<span id="cb3-50">        <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>f<span class="op">)</span> <span class="op">&gt;</span> fabs<span class="op">(</span>g<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb3-51">          c <span class="op">=</span> g <span class="op">/</span> f<span class="op">;</span></span>
-<span id="cb3-52">          r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>c<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
-<span id="cb3-53">          subdiagonal<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> f <span class="op">*</span> r<span class="op">;</span></span>
-<span id="cb3-54">          c <span class="op">*=</span> <span class="op">(</span>s <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> r<span class="op">);</span></span>
-<span id="cb3-55">        <span class="op">}</span></span>
-<span id="cb3-56">        <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb3-57">          s <span class="op">=</span> f <span class="op">/</span> g<span class="op">;</span></span>
-<span id="cb3-58">          r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>s<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
-<span id="cb3-59">          subdiagonal<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> g <span class="op">*</span> r<span class="op">;</span></span>
-<span id="cb3-60">          s <span class="op">*=</span> <span class="op">(</span>c <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> r<span class="op">);</span></span>
-<span id="cb3-61">        <span class="op">}</span></span>
-<span id="cb3-62"></span>
-<span id="cb3-63">        g <span class="op">=</span> eigenvalues<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> p<span class="op">;</span></span>
-<span id="cb3-64">        r <span class="op">=</span> <span class="op">(</span>eigenvalues<span class="op">[</span>i<span class="op">]</span> <span class="op">-</span> g<span class="op">)</span> <span class="op">*</span> s <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> c <span class="op">*</span> b<span class="op">;</span></span>
-<span id="cb3-65">        p <span class="op">=</span> s <span class="op">*</span> r<span class="op">;</span></span>
-<span id="cb3-66">        eigenvalues<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> g <span class="op">+</span> p<span class="op">;</span></span>
-<span id="cb3-67">        g <span class="op">=</span> c <span class="op">*</span> r <span class="op">-</span> b<span class="op">;</span></span>
-<span id="cb3-68"></span>
-<span id="cb3-69">        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> k <span class="op">&lt;</span> size<span class="op">;</span> k<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb3-70">          t <span class="op">=</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">+</span><span class="dv">1</span><span class="op">];</span></span>
-<span id="cb3-71">          eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> s <span class="op">*</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span> <span class="op">+</span> c <span class="op">*</span> t<span class="op">;</span></span>
-<span id="cb3-72">          eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span>   <span class="op">=</span> c <span class="op">*</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span> <span class="op">-</span> s <span class="op">*</span> t<span class="op">;</span></span>
-<span id="cb3-73">        <span class="op">}</span></span>
-<span id="cb3-74">      <span class="op">}</span></span>
-<span id="cb3-75">      eigenvalues<span class="op">[</span>l<span class="op">]</span> <span class="op">-=</span> p<span class="op">;</span></span>
-<span id="cb3-76">      subdiagonal<span class="op">[</span>l<span class="op">]</span> <span class="op">=</span> g<span class="op">;</span></span>
-<span id="cb3-77">      subdiagonal<span class="op">[</span>m<span class="op">]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb3-78">    <span class="op">}</span></span>
-<span id="cb3-79">  <span class="op">}</span></span>
-<span id="cb3-80"></span>
-<span id="cb3-81">  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-82"><span class="op">}</span></span></code></pre></div></div>
+<span id="cb1-46">        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb1-47">            temp_vector<span class="op">[</span>i<span class="op">]</span> <span class="op">-=</span> sigma <span class="op">*</span> householder_vector<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb1-48">        </span>
+<span id="cb1-49">        diagonal<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb1-50">        diagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> <span class="fl">2.0</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb1-51">        diagonal<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">2</span><span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> <span class="fl">2.0</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb1-52">        </span>
+<span id="cb1-53">        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> j <span class="op">&lt;</span> size<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-54">            tau <span class="op">=</span> omega <span class="op">*</span> householder_vector<span class="op">[</span>j<span class="op">];</span></span>
+<span id="cb1-55">            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb1-56">                eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">-=</span> tau <span class="op">*</span> householder_vector<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb1-57">        <span class="op">}</span></span>
+<span id="cb1-58"></span>
+<span id="cb1-59">        subdiagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> temp_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> householder_vector<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-</span> householder_vector<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> temp_vector<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb1-60">    <span class="op">}</span></span>
+<span id="cb1-61">    <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb1-62">        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb1-63">            diagonal<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span>i<span class="op">][</span>i<span class="op">];</span></span>
+<span id="cb1-64">        subdiagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb1-65">    <span class="op">}</span></span>
+<span id="cb1-66"><span class="op">}</span></span>
+<span id="cb1-67"></span>
+<span id="cb1-68"><span class="co">/**</span></span>
+<span id="cb1-69"><span class="co"> * </span><span class="an">@brief</span><span class="co"> Compute eigenvalues and eigenvectors of a 3x3 symmetric matrix.</span></span>
+<span id="cb1-70"><span class="co"> * </span></span>
+<span id="cb1-71"><span class="co"> * This function calculates the eigenvalues and eigenvectors of a 3x3 symmetric matrix</span></span>
+<span id="cb1-72"><span class="co"> * using the QL algorithm with implicit shifts.</span></span>
+<span id="cb1-73"><span class="co"> * </span></span>
+<span id="cb1-74"><span class="co"> * </span><span class="an">@param[in]</span><span class="co">  </span><span class="cv">matrix</span><span class="co">        Input 3x3 symmetric matrix</span></span>
+<span id="cb1-75"><span class="co"> * </span><span class="an">@param[out]</span><span class="co"> </span><span class="cv">eigenvectors</span><span class="co">  Matrix of eigenvectors (column-wise)</span></span>
+<span id="cb1-76"><span class="co"> * </span><span class="an">@param[out]</span><span class="co"> </span><span class="cv">eigenvalues</span><span class="co">   Array of eigenvalues</span></span>
+<span id="cb1-77"><span class="co"> * </span><span class="an">@return</span><span class="co">                   0 if successful, -1 if the algorithm fails to converge</span></span>
+<span id="cb1-78"><span class="co"> */</span></span>
+<span id="cb1-79"><span class="dt">static</span> <span class="dt">int</span> compute_eigensystem_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span> <span class="dt">double</span> eigenvalues<span class="op">[</span><span class="dv">3</span><span class="op">])</span></span>
+<span id="cb1-80"><span class="op">{</span></span>
+<span id="cb1-81">    <span class="dt">const</span> <span class="dt">int</span> size <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb1-82">    <span class="dt">const</span> <span class="dt">int</span> max_iterations <span class="op">=</span> <span class="dv">30</span><span class="op">;</span></span>
+<span id="cb1-83">    <span class="dt">double</span> subdiagonal<span class="op">[</span><span class="dv">3</span><span class="op">];</span></span>
+<span id="cb1-84">    <span class="dt">double</span> g<span class="op">,</span> r<span class="op">,</span> p<span class="op">,</span> f<span class="op">,</span> b<span class="op">,</span> s<span class="op">,</span> c<span class="op">,</span> t<span class="op">;</span></span>
+<span id="cb1-85">    <span class="dt">int</span> iteration_count<span class="op">;</span></span>
+<span id="cb1-86">    <span class="dt">int</span> m<span class="op">;</span></span>
+<span id="cb1-87"></span>
+<span id="cb1-88">    <span class="co">// Check for diagonal matrix with unit entries</span></span>
+<span id="cb1-89">    <span class="cf">if</span> <span class="op">(</span>SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">1</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span> <span class="op">&amp;&amp;</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">0</span><span class="op">][</span><span class="dv">2</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span> <span class="op">&amp;&amp;</span> SQUARE<span class="op">(</span>matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">])</span> <span class="op">&lt;</span> <span class="fl">1e-15</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-90">        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-91">            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> size<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-92">                eigenvectors<span class="op">[</span>i<span class="op">][</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>i <span class="op">==</span> j<span class="op">)</span> <span class="op">?</span> <span class="fl">1.0</span> <span class="op">:</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb1-93">            <span class="op">}</span></span>
+<span id="cb1-94">            eigenvalues<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span>i<span class="op">][</span>i<span class="op">];</span></span>
+<span id="cb1-95">        <span class="op">}</span></span>
+<span id="cb1-96">        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-97">    <span class="op">}</span></span>
+<span id="cb1-98"></span>
+<span id="cb1-99">    tridiagonalize_symmetric_3x3<span class="op">(</span>matrix<span class="op">,</span> eigenvectors<span class="op">,</span> eigenvalues<span class="op">,</span> subdiagonal<span class="op">);</span></span>
+<span id="cb1-100">    </span>
+<span id="cb1-101">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> l <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> l <span class="op">&lt;</span> size <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> l<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-102">        iteration_count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-103">        <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-104">            <span class="cf">for</span> <span class="op">(</span>m <span class="op">=</span> l<span class="op">;</span> m <span class="op">&lt;=</span> size <span class="op">-</span> <span class="dv">2</span><span class="op">;</span> m<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-105">                g <span class="op">=</span> fabs<span class="op">(</span>eigenvalues<span class="op">[</span>m<span class="op">])</span> <span class="op">+</span> fabs<span class="op">(</span>eigenvalues<span class="op">[</span>m<span class="op">+</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb1-106">                <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>subdiagonal<span class="op">[</span>m<span class="op">])</span> <span class="op">+</span> g <span class="op">==</span> g<span class="op">)</span></span>
+<span id="cb1-107">                    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-108">            <span class="op">}</span></span>
+<span id="cb1-109">            <span class="cf">if</span> <span class="op">(</span>m <span class="op">==</span> l<span class="op">)</span></span>
+<span id="cb1-110">                <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-111">            </span>
+<span id="cb1-112">            <span class="cf">if</span> <span class="op">(</span>iteration_count<span class="op">++</span> <span class="op">&gt;=</span> max_iterations<span class="op">)</span></span>
+<span id="cb1-113">                <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-114"></span>
+<span id="cb1-115">            g <span class="op">=</span> <span class="op">(</span>eigenvalues<span class="op">[</span>l<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> eigenvalues<span class="op">[</span>l<span class="op">])</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2.0</span> <span class="op">*</span> subdiagonal<span class="op">[</span>l<span class="op">]);</span></span>
+<span id="cb1-116">            r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>g<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb1-117">            g <span class="op">=</span> eigenvalues<span class="op">[</span>m<span class="op">]</span> <span class="op">-</span> eigenvalues<span class="op">[</span>l<span class="op">]</span> <span class="op">+</span> subdiagonal<span class="op">[</span>l<span class="op">]</span> <span class="op">/</span> <span class="op">(</span>g <span class="op">+</span> <span class="op">(</span>g <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> fabs<span class="op">(</span>r<span class="op">)</span> <span class="op">:</span> <span class="op">-</span>fabs<span class="op">(</span>r<span class="op">)));</span></span>
+<span id="cb1-118"></span>
+<span id="cb1-119">            s <span class="op">=</span> c <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb1-120">            p <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb1-121">            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> m <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&gt;=</span> l<span class="op">;</span> i<span class="op">--)</span> <span class="op">{</span></span>
+<span id="cb1-122">                f <span class="op">=</span> s <span class="op">*</span> subdiagonal<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb1-123">                b <span class="op">=</span> c <span class="op">*</span> subdiagonal<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb1-124">                <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>f<span class="op">)</span> <span class="op">&gt;</span> fabs<span class="op">(</span>g<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb1-125">                    c <span class="op">=</span> g <span class="op">/</span> f<span class="op">;</span></span>
+<span id="cb1-126">                    r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>c<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb1-127">                    subdiagonal<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> f <span class="op">*</span> r<span class="op">;</span></span>
+<span id="cb1-128">                    c <span class="op">*=</span> <span class="op">(</span>s <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> r<span class="op">);</span></span>
+<span id="cb1-129">                <span class="op">}</span></span>
+<span id="cb1-130">                <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb1-131">                    s <span class="op">=</span> f <span class="op">/</span> g<span class="op">;</span></span>
+<span id="cb1-132">                    r <span class="op">=</span> sqrt<span class="op">(</span>SQUARE<span class="op">(</span>s<span class="op">)</span> <span class="op">+</span> <span class="fl">1.0</span><span class="op">);</span></span>
+<span id="cb1-133">                    subdiagonal<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> g <span class="op">*</span> r<span class="op">;</span></span>
+<span id="cb1-134">                    s <span class="op">*=</span> <span class="op">(</span>c <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> r<span class="op">);</span></span>
+<span id="cb1-135">                <span class="op">}</span></span>
+<span id="cb1-136">                </span>
+<span id="cb1-137">                g <span class="op">=</span> eigenvalues<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> p<span class="op">;</span></span>
+<span id="cb1-138">                r <span class="op">=</span> <span class="op">(</span>eigenvalues<span class="op">[</span>i<span class="op">]</span> <span class="op">-</span> g<span class="op">)</span> <span class="op">*</span> s <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> c <span class="op">*</span> b<span class="op">;</span></span>
+<span id="cb1-139">                p <span class="op">=</span> s <span class="op">*</span> r<span class="op">;</span></span>
+<span id="cb1-140">                eigenvalues<span class="op">[</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> g <span class="op">+</span> p<span class="op">;</span></span>
+<span id="cb1-141">                g <span class="op">=</span> c <span class="op">*</span> r <span class="op">-</span> b<span class="op">;</span></span>
+<span id="cb1-142"></span>
+<span id="cb1-143">                <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> k <span class="op">&lt;</span> size<span class="op">;</span> k<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-144">                    t <span class="op">=</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">+</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb1-145">                    eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> s <span class="op">*</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span> <span class="op">+</span> c <span class="op">*</span> t<span class="op">;</span></span>
+<span id="cb1-146">                    eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span>   <span class="op">=</span> c <span class="op">*</span> eigenvectors<span class="op">[</span>k<span class="op">][</span>i<span class="op">]</span> <span class="op">-</span> s <span class="op">*</span> t<span class="op">;</span></span>
+<span id="cb1-147">                <span class="op">}</span></span>
+<span id="cb1-148">            <span class="op">}</span></span>
+<span id="cb1-149">            eigenvalues<span class="op">[</span>l<span class="op">]</span> <span class="op">-=</span> p<span class="op">;</span></span>
+<span id="cb1-150">            subdiagonal<span class="op">[</span>l<span class="op">]</span> <span class="op">=</span> g<span class="op">;</span></span>
+<span id="cb1-151">            subdiagonal<span class="op">[</span>m<span class="op">]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb1-152">        <span class="op">}</span></span>
+<span id="cb1-153">    <span class="op">}</span></span>
+<span id="cb1-154"></span>
+<span id="cb1-155">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-156"><span class="op">}</span></span></code></pre></div></div>
+
             </div>
         </main>
 
